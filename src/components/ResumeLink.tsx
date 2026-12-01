@@ -21,7 +21,7 @@ export function ResumeLink({
     <div className="flex flex-col gap-3 sm:flex-row">
       <Link
         href="/aanesta"
-        className="inline-flex min-h-12 items-center justify-center rounded-full bg-pine px-6 text-base font-medium text-white hover:bg-[#0f312e]"
+        className="inline-flex min-h-12 items-center justify-center rounded-full bg-pine px-6 text-base font-medium text-on-pine hover:bg-pine-deep"
       >
         {hasAnswers ? resumeLabel : startLabel}
       </Link>
