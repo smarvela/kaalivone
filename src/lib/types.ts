@@ -1,3 +1,5 @@
+import type { AiClaimRecord } from "./claims";
+
 export type BallotChoice = "jaa" | "ei" | "tyhja" | "poissa" | "muu";
 
 export type MpRecord = {
@@ -51,6 +53,8 @@ export type VoteRecord = {
   apiUrl: string;
   ballotsApiUrl: string;
   ballots: Record<string, StoredBallot>;
+  /** Offline Grok draft, attached at read time from content/ai-claims.json. */
+  ai?: AiClaimRecord | null;
 };
 
 export type Dataset = {

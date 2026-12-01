@@ -274,7 +274,8 @@ async function main(): Promise<void> {
       });
     }
     for (const vote of votes) {
-      const { ballots, keywordsFi, questionFi, backgroundFi, jaaMeansFi, eiMeansFi, theme, reviewed, reviewedOn, ...rest } = vote;
+      const { ballots, keywordsFi, questionFi, backgroundFi, jaaMeansFi, eiMeansFi, theme, reviewed, reviewedOn, ai: _ai, ...rest } = vote;
+      void _ai;
       await prisma.vote.upsert({
         where: { aanestysId: vote.aanestysId },
         create: rest,

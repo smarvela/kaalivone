@@ -50,6 +50,15 @@ export default function MethodPage() {
           </p>
         </section>
         <section>
+          <h2 className="font-serif text-2xl">Tiivistelmä</h2>
+          <p className="mt-2">
+            Kortin pääväite on ihmisen tarkistama kysymys, kunnes erillinen tekoälytiivistelmä on tarkistettu ja
+            merkitty julkaistavaksi. Julkaistu tiivistelmä näkyy merkinnällä «Tekoälyn tiivistämä» ja linkillä
+            viralliseen äänestykseen. Tiivistelmää ei haeta palvelimelta sivun latauksen aikana. Vastaajan Jaa vastaa
+            edelleen eduskuntaäänestyksen Jaa-puolta.
+          </p>
+        </section>
+        <section>
           <h2 className="font-serif text-2xl">Yksityisyys</h2>
           <p className="mt-2">
             Poliittinen mielipide on tietosuoja-asetuksen mukainen erityinen henkilötietoryhmä. Vastauksia ei lähetetä
