@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Sitting MP. Identity comes from SeatingOfParliament.hetekaId,
+/// which matches SaliDBAanestysEdustaja.EdustajaHenkiloNumero.
+model Mp {
+  henkiloNro    Int      @id
+  firstName     String
+  lastName      String
+  callingName   String
+  partyCode     String
+  partyName     String
+  constituency  String?
+  seatNumber    Int?
+  isMinister    Boolean  @default(false)
+  sourceUrl     String
+  ballots       Ballot[]
+  updatedAt     DateTime @updatedAt
+}
+
+model Vote {
+  aanestysId      Int       @id
+  slug            String    @unique
+  sortOrder       Int
+  sessionYear     Int
+  sessionNumber   Int
+  voteNumber      Int
+  votedOn         String
+  votedAtRaw      String
+  sessionPvmRaw   String
+  titleFi         String
+  titleSv         String
+  itemTitle       String
+  matterId        String
+  stage           String
+  jaaCount        Int
+  eiCount         Int
+  abstainCount    Int
+  absentCount     Int
+  votePageUrl     String
+  minutesUrl      String
+  matterUrl       String
+  apiUrl          String
+  ballotsApiUrl   String
+  card            VoteCard?
+  ballots         Ballot[]
+}
+
+model VoteCard {
+  id           Int      @id @default(autoincrement())
+  vote         Vote     @relation(fields: [aanestysId], references: [aanestysId], onDelete: Cascade)
+  aanestysId   Int      @unique
+  theme        String
+  questionFi   String
+  backgroundFi String
+  jaaMeansFi   String
+  eiMeansFi    String
+  keywordsFi   String[]
+  reviewed     Boolean
+  reviewedOn   String
+}
+
+model Ballot {
+  id          Int    @id @default(autoincrement())
+  vote        Vote   @relation(fields: [aanestysId], references: [aanestysId], onDelete: Cascade)
+  aanestysId  Int
+  mp          Mp     @relation(fields: [henkiloNro], references: [henkiloNro], onDelete: Cascade)
+  henkiloNro  Int
+  choice      String
+  partyCode   String
+  rawChoice   String
+
+  @@unique([aanestysId, henkiloNro])
+}
+
+model IngestRun {
+  id          Int       @id @default(autoincrement())
+  startedAt   DateTime  @default(now())
+  finishedAt  DateTime?
+  mpCount     Int       @default(0)
+  voteCount   Int       @default(0)
+  ballotCount Int       @default(0)
+  note        String?
+}
