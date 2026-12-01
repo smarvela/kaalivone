@@ -53,8 +53,17 @@ export default function MethodPage() {
           <h2 className="font-serif text-2xl">Yksityisyys</h2>
           <p className="mt-2">
             Poliittinen mielipide on tietosuoja-asetuksen mukainen erityinen henkilötietoryhmä. Vastauksia ei lähetetä
-            palvelimelle. Ne voi tallentaa vain tämän selaimen localStorageen. Jakolinkki kirjoittaa vastaukset
-            osoitteen hajautusosaan, jota selain ei lähetä pyynnön mukana. Sovellus ei käytä analytiikkaa.
+            palvelimelle eikä tallenneta. Ne voi säilyttää vain tämän selaimen localStorageen. Jakolinkki kirjoittaa
+            vastaukset osoitteen hajautusosaan, jota selain ei lähetä pyynnön mukana.
+          </p>
+          <p className="mt-2">
+            Sivusto laskee anonyymia kävijätilastoa omaan tietokantaan, ilman kolmannen osapuolen palvelua, evästettä tai
+            selainten tunnistetta. Tapahtumasta tallennetaan sivun polku, viittaajan verkkotunnus (esimerkiksi x.com tai
+            t.co), utm-lähde, utm-väline ja utm-kampanja, laiteluokka (mobiili tai työpöytä) sekä suppilovaihe: aloitus,
+            tulos tai jako. Kävijäluku perustuu ip-osoitteesta ja vuorokauden suolasta laskettuun tiivisteeseen. Ip-osoitetta,
+            suolaa ja selainta ei tallenneta eikä kirjoiteta lokeihin. Suola vaihtuu joka UTC-vuorokausi, eikä tiivistettä
+            voi yhdistää henkilöön seuraavana päivänä. Kyselyosa ja hajautusosa pudotetaan: vastauksia, painotuksia,
+            ratkaisevia valintoja ja tulosjärjestystä ei kerätä. Do Not Track ja Global Privacy Control ohittavat laskennan.
           </p>
         </section>
       </div>

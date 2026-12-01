@@ -13,7 +13,9 @@ Aineisto on **CC Nimeä 4.0**. Lähde on ilmoitettava. Sovellus näyttää maini
 3. Tulos: järjestys, kattavuus, poissuljetut ja äänestyskohtainen vertailu
 4. Menetelmä ja Lähteet
 
-Vastaukset pysyvät selaimessa (`localStorage`). Niitä ei lähetetä palvelimelle. Jakolinkki kirjoittaa vastaukset vain osoitteen hajautusosaan (`#`), jota selain ei lähetä palvelimelle. Analytiikkaa ei ole.
+Vastaukset pysyvät selaimessa (`localStorage`). Niitä ei lähetetä palvelimelle. Jakolinkki kirjoittaa vastaukset vain osoitteen hajautusosaan (`#`), jota selain ei lähetä palvelimelle.
+
+Kävijätilasto on oma ja evästeetön. Selain lähettää `navigator.sendBeacon`-kutsulla polun, viittaajan verkkotunnuksen, utm-kentät ja suppilovaiheen. Palvelin lisää laiteluokan eikä tallenna selainta, ip-osoitetta, vastauksia eikä hajautusosaa. Kävijätiiviste suolataan UTC-vuorokaudeksi. Ilman `DATABASE_URL`-muuttujaa laskuri ei tee mitään. Sivu `/tilastot` vastaa 404, ellei `STATS_TOKEN` täsmää kyselyparametriin `token` tai Basic-autentikoinnin salasanaan. Basic-autentikointi pitää salaisuuden poissa osoitteesta. Kyselyparametri näkyy selaimen osoitteessa, joten sitä ei kannata jakaa.
 
 Ruotsinkielinen käyttöliittymä voidaan lisätä myöhemmin: merkkijonot ovat tiedostossa `src/i18n/fi.ts` ja tyyppi on `Messages`.
 
@@ -53,7 +55,7 @@ Vertailun yksikkötestit ovat tiedostossa `src/lib/matching.test.ts`.
 Repositoriossa on `Dockerfile` ja `railway.toml`.
 
 1. Luo Railway-projekti ja PostgreSQL.
-2. Aseta palvelun muuttuja `DATABASE_URL` (Railway täyttää sen, jos tietokanta on linkitetty).
+2. Aseta palvelun muuttuja `DATABASE_URL` (Railway täyttää sen, jos tietokanta on linkitetty) ja `STATS_TOKEN` (satunnainen salaisuus tilastosivulle).
 3. Deploy käyttää Dockerfilea. Image kopioi `prisma/` ennen `npm ci` -ajoa, koska `postinstall` kutsuu `prisma generate`.
 4. Käynnistys ajaa `prisma migrate deploy` ja sen jälkeen `next start`. Terveystarkistus on `GET /api/health`.
 5. Aja ingest kerran deployin jälkeen Railwayn shellissä tai one-off-komennolla: `npm run ingest`.

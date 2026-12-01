@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
 import { SiteFooter, SiteHeader } from "@/components/Chrome";
 import { getMessages } from "@/i18n";
 import { ATTRIBUTION } from "@/lib/types";
@@ -35,6 +36,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           {t.skipToContent}
         </a>
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
         <SiteHeader />
         <main id="sisalto" className="mx-auto max-w-wide px-4 py-8 sm:py-12">
           {children}
