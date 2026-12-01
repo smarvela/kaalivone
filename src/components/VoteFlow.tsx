@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getMessages } from "@/i18n";
 import { loadStoredAnswers, storeAnswers } from "@/lib/answers";
+import { beaconOnce } from "@/lib/beacon";
 import { formatFiDate } from "@/lib/format";
 import type { UserAnswer, UserChoice } from "@/lib/matching";
 import type { VoteRecord } from "@/lib/types";
@@ -23,6 +24,10 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
   useEffect(() => {
     if (ready) storeAnswers(answers);
   }, [answers, ready]);
+
+  useEffect(() => {
+    if (votes.length > 0) beaconOnce("started", "/aanesta");
+  }, [votes.length]);
 
   const vote = votes[index];
   const total = votes.length;
