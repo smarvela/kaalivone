@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { RestartButton } from "@/components/RestartButton";
 import { getMessages } from "@/i18n";
 import { loadStoredAnswers, storeAnswers } from "@/lib/answers";
 import { formatFiDate } from "@/lib/format";
@@ -196,7 +197,15 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
           )}
         </div>
       </div>
-      <p className="mt-4 text-sm text-muted">{t.vote.keys}</p>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <RestartButton
+          onDone={() => {
+            setAnswers({});
+            setIndex(0);
+          }}
+        />
+        <p className="text-sm text-muted">{t.vote.keys}</p>
+      </div>
     </div>
   );
 }

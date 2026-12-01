@@ -13,7 +13,7 @@ Aineisto on **CC Nimeä 4.0**. Lähde on ilmoitettava. Sovellus näyttää maini
 3. Tulos: järjestys, kattavuus, poissuljetut ja äänestyskohtainen vertailu
 4. Menetelmä ja Lähteet
 
-Vastaukset pysyvät selaimessa (`localStorage`). Niitä ei lähetetä palvelimelle. Jakolinkki kirjoittaa vastaukset vain osoitteen hajautusosaan (`#`), jota selain ei lähetä palvelimelle. Analytiikkaa ei ole.
+Vastaukset pysyvät selaimessa (`localStorage`). Niitä ei lähetetä palvelimelle. Jakolinkki kirjoittaa vastaukset vain osoitteen hajautusosaan (`#`), jota selain ei lähetä palvelimelle, eikä jaettu linkki korvaa selaimeen tallennettuja vastauksia ilman erillistä vahvistusta. Äänestysnäkymässä ja tulossivulla painike **Aloita alusta** tyhjentää tallennetut vastaukset, tärkeät ja ratkaisevat merkinnät sekä osoitteen hajautusosan ja palaa ensimmäiseen korttiin. Analytiikkaa ei ole.
 
 Ruotsinkielinen käyttöliittymä voidaan lisätä myöhemmin: merkkijonot ovat tiedostossa `src/i18n/fi.ts` ja tyyppi on `Messages`.
 

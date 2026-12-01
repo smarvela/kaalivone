@@ -3,7 +3,14 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { getMessages } from "@/i18n";
-import { clearStoredAnswers, loadStoredAnswers, readHashAnswers, shareHash, storeAnswers } from "@/lib/answers";
+import { RestartButton } from "@/components/RestartButton";
+import {
+  loadStoredAnswers,
+  resolveDisplayedAnswers,
+  shareHash,
+  storeAnswers,
+  wouldReplaceStoredAnswers,
+} from "@/lib/answers";
 import { formatCoverage, formatFiDate, initials } from "@/lib/format";
 import { groupOf, percent, scoreMp, sortRanked, type MpScore, type UserAnswer } from "@/lib/matching";
 import type { Dataset, MpRecord, VoteRecord } from "@/lib/types";
@@ -21,14 +28,9 @@ export function ResultsView({ data }: { data: Dataset }) {
 
   useEffect(() => {
     function applyLocation() {
-      const fromHash = readHashAnswers(window.location.hash);
-      if (fromHash) {
-        setAnswers(fromHash);
-        setMode("hash");
-      } else {
-        setAnswers(loadStoredAnswers());
-        setMode("local");
-      }
+      const view = resolveDisplayedAnswers(window.location.hash, loadStoredAnswers());
+      setAnswers(view.answers);
+      setMode(view.source === "hash" ? "hash" : "local");
       setReady(true);
     }
     applyLocation();
@@ -106,6 +108,8 @@ export function ResultsView({ data }: { data: Dataset }) {
               type="button"
               className="min-h-11 rounded-full bg-pine px-4 text-white"
               onClick={() => {
+                const stored = loadStoredAnswers();
+                if (wouldReplaceStoredAnswers(stored, answers) && !window.confirm(t.results.replaceConfirm)) return;
                 storeAnswers(answers);
                 setMode("local");
                 window.history.replaceState(null, "", "/tulokset");
@@ -142,18 +146,7 @@ export function ResultsView({ data }: { data: Dataset }) {
           <button type="button" className="min-h-12 rounded-full bg-ink px-4 text-white" onClick={() => void share()}>
             {copied ? t.results.copied : t.results.share}
           </button>
-          <button
-            type="button"
-            className="min-h-12 rounded-full border border-line bg-card px-4"
-            onClick={() => {
-              clearStoredAnswers();
-              setAnswers({});
-              setMode("local");
-              window.history.replaceState(null, "", "/tulokset");
-            }}
-          >
-            {t.results.clear}
-          </button>
+          <RestartButton />
         </div>
       </div>
       <p className="mt-3 max-w-3xl text-sm text-muted">{t.results.shareNote}</p>
