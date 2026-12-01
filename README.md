@@ -1,2 +1,65 @@
-# kaalivone
-Kaalivone – tekojen vaalikone eduskuntavaaleihin 2027
+# Kaalivone
+
+Tekojen vaalikone eduskuntavaaleihin **18.4.2027**. Käyttäjä vastaa, miten olisi itse äänestänyt eduskunnan täysistuntoäänestyksissä. Sovellus järjestää **istuvat kansanedustajat** sen mukaan, miten he todella äänestivät.
+
+Kantoja ei päätellä eikä arvata. Äänet tulevat Eduskunnan avoimesta datasta (`avoindata.eduskunta.fi`, taulut `SaliDBAanestys`, `SaliDBAanestysEdustaja`, `MemberOfParliament` ja `SeatingOfParliament`). Kortin kysymys ja Jaa/Ei-selitys on tarkistettu sisältö repositoriossa (`content/curated-votes.ts`). Ingest keskeytyy, jos elävän rajapinnan otsikko ei täsmää tarkistettuun otsikkoon.
+
+Aineisto on **CC Nimeä 4.0**. Lähde on ilmoitettava. Sovellus näyttää maininnan: «Lähde: Eduskunta, avoin data (CC Nimeä 4.0).»
+
+## Mitä käyttäjä tekee
+
+1. Etusivu
+2. Yksi äänestyskortti kerrallaan: Jaa, Ei tai Ohita, sekä valinnainen tärkeä (paino 2×) tai ratkaiseva merkintä
+3. Tulos: järjestys, kattavuus, poissuljetut ja äänestyskohtainen vertailu
+4. Menetelmä ja Lähteet
+
+Vastaukset pysyvät selaimessa (`localStorage`). Niitä ei lähetetä palvelimelle. Jakolinkki kirjoittaa vastaukset vain osoitteen hajautusosaan (`#`), jota selain ei lähetä palvelimelle. Analytiikkaa ei ole.
+
+Ruotsinkielinen käyttöliittymä voidaan lisätä myöhemmin: merkkijonot ovat tiedostossa `src/i18n/fi.ts` ja tyyppi on `Messages`.
+
+## Vaatimukset
+
+- Node.js 22
+- PostgreSQL ja `DATABASE_URL`
+
+## Paikallinen käynnistys
+
+```bash
+cp .env.example .env
+# muokkaa DATABASE_URL
+npm ci
+npx prisma migrate deploy
+npm run ingest
+npm run dev
+```
+
+Sovellus: [http://localhost:3000](http://localhost:3000). Terveystarkistus: `/api/health`.
+
+`npm run ingest` hakee istuvat edustajat ja tarkistetut äänestykset, kirjoittaa ne tietokantaan idempotentisti ja päivittää tiedoston `data/snapshot.json`. Tietokanta on lähde, kun `DATABASE_URL` on asetettu ja ingest on ajettu. Muuten käyttöliittymä lukee snapshotin.
+
+## Tarkistukset
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+Vertailun yksikkötestit ovat tiedostossa `src/lib/matching.test.ts`.
+
+## Railway
+
+Repositoriossa on `Dockerfile` ja `railway.toml`.
+
+1. Luo Railway-projekti ja PostgreSQL.
+2. Aseta palvelun muuttuja `DATABASE_URL` (Railway täyttää sen, jos tietokanta on linkitetty).
+3. Deploy käyttää Dockerfilea. Käynnistys ajaa `prisma migrate deploy` ja sen jälkeen `next start`.
+4. Terveystarkistus on `GET /api/health`.
+5. Aja ingest kerran deployin jälkeen, esimerkiksi Railwayn shellissä: `npm run ingest`.
+
+Ilman ingest-ajoa palvelu näyttää repositorioon tallennetun snapshotin.
+
+## Aineiston rajaus
+
+Mukana on nykyisen vaalikauden 2023–2027 täysistuntoäänestyksiä, joiden Jaa/Ei on tarkistettu virallisesta otsikosta. Pois jätetyt kohteet ja syyt ovat sivulla Lähteet sekä tiedostossa `content/exclusions.ts`. Edustajien muotokuvia ei näytetä, koska kuvatiedostoille ei ole tarkistettu erillistä lisenssiä.

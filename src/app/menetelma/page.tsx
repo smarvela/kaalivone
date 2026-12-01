@@ -1,0 +1,63 @@
+import { getMessages } from "@/i18n";
+import { IMPORTANT_WEIGHT, LOW_COVERAGE_RATIO, NORMAL_WEIGHT } from "@/lib/matching";
+
+export default function MethodPage() {
+  const t = getMessages();
+  return (
+    <article className="mx-auto max-w-page">
+      <h1 className="font-serif text-5xl">{t.method.title}</h1>
+      <p className="mt-4 text-lg leading-relaxed text-muted">{t.method.intro}</p>
+      <div className="mt-8 space-y-8 text-base leading-relaxed">
+        <section>
+          <h2 className="font-serif text-2xl">Mitä verrataan</h2>
+          <p className="mt-2">
+            Käyttäjä vastaa, miten olisi itse äänestänyt valituissa täysistunnon äänestyksissä: Jaa, Ei tai Ohita.
+            Vertailu tehdään vain istuviin kansanedustajiin. Edustajan ääni luetaan taulusta SaliDBAanestysEdustaja.
+            Sitä ei päätellä puheista eikä täydennetä mallilla.
+          </p>
+        </section>
+        <section>
+          <h2 className="font-serif text-2xl">Piste</h2>
+          <p className="mt-2">
+            Jos sekä käyttäjä että edustaja äänestivät Jaa tai Ei, sama valinta on yhtenevyys 1 ja eri valinta 0.
+            Ohitettu äänestys jää kokonaan pois. Tärkeäksi merkitty ääni saa painon {IMPORTANT_WEIGHT}, muut painon{" "}
+            {NORMAL_WEIGHT}. Piste on painotetun yhtenevyyden osuus niistä painoista, joissa edustaja oli paikalla ja
+            antoi Jaa- tai Ei-äänen.
+          </p>
+        </section>
+        <section>
+          <h2 className="font-serif text-2xl">Poissa ja tyhjä</h2>
+          <p className="mt-2">
+            Poissaolo, tyhjä ääni, puuttuva rivi ja tunnistamaton merkintä eivät ole yhtenevyyttä eivätkä kuulu
+            jakajaan. Ne pienentävät kattavuutta. Kattavuus on niiden vastattujen äänestysten osuus, joissa edustaja
+            oli paikalla. Jos osuus on alle {Math.round(LOW_COVERAGE_RATIO * 100)} %, tulos merkitään vähäiseksi.
+          </p>
+        </section>
+        <section>
+          <h2 className="font-serif text-2xl">Ratkaiseva ääni</h2>
+          <p className="mt-2">
+            Ratkaiseva merkintä ei muuta painoa. Jos edustaja äänesti ratkaisevassa kohdassa toisin (Jaa vastaan Ei),
+            hänet näytetään erillään poissuljetuissa, ja eroava äänestys nimetään. Poissaolo tai tyhjä ääni
+            ratkaisevassa kohdassa ei siirrä poissuljettuihin, koska edustaja ei äänestänyt toisin. Sama ääni voi olla
+            sekä tärkeä että ratkaiseva.
+          </p>
+        </section>
+        <section>
+          <h2 className="font-serif text-2xl">Järjestys</h2>
+          <p className="mt-2">
+            Lista järjestetään pisteen, sitten kattavuuden, sitten läsnä olleiden äänestysten määrän ja lopuksi nimen
+            mukaan. Jos edustajalla ei ole yhtään paikalla ollutta vertailuääntä, pistettä ei näytetä.
+          </p>
+        </section>
+        <section>
+          <h2 className="font-serif text-2xl">Yksityisyys</h2>
+          <p className="mt-2">
+            Poliittinen mielipide on tietosuoja-asetuksen mukainen erityinen henkilötietoryhmä. Vastauksia ei lähetetä
+            palvelimelle. Ne voi tallentaa vain tämän selaimen localStorageen. Jakolinkki kirjoittaa vastaukset
+            osoitteen hajautusosaan, jota selain ei lähetä pyynnön mukana. Sovellus ei käytä analytiikkaa.
+          </p>
+        </section>
+      </div>
+    </article>
+  );
+}

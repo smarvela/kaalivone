@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(20, 63, 60, 0.08), transparent 55%),
+    #f4f0e7;
+}
+
+:focus-visible {
+  outline: 2px solid #143f3c;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #c9ddd9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

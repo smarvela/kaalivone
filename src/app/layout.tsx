@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { SiteFooter, SiteHeader } from "@/components/Chrome";
+import { getMessages } from "@/i18n";
+import { ATTRIBUTION } from "@/lib/types";
+import "./globals.css";
+
+const sans = Source_Sans_3({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const serif = Source_Serif_4({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Kaalivone",
+  description:
+    "Tekojen vaalikone eduskuntavaaleihin 2027. Vertaa vastauksiasi istuvien kansanedustajien toteutuneisiin täysistuntoäänestyksiin.",
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  const t = getMessages();
+  return (
+    <html lang="fi" className={`${sans.variable} ${serif.variable}`}>
+      <body className="min-h-screen font-sans text-ink">
+        <a
+          href="#sisalto"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-card focus:px-4 focus:py-2"
+        >
+          {t.skipToContent}
+        </a>
+        <SiteHeader />
+        <main id="sisalto" className="mx-auto max-w-wide px-4 py-8 sm:py-12">
+          {children}
+        </main>
+        <SiteFooter attribution={ATTRIBUTION} />
+      </body>
+    </html>
+  );
+}
