@@ -72,3 +72,27 @@ export function clearStoredAnswers(): void {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(ANSWER_STORAGE_KEY);
 }
+
+/** A shared hash is only a view. It must not be written unless the user saves it. */
+export function resolveDisplayedAnswers(
+  hash: string,
+  stored: Readonly<Record<number, UserAnswer | undefined>>,
+): { source: "hash" | "storage"; answers: Record<number, UserAnswer> } {
+  const fromHash = readHashAnswers(hash);
+  if (fromHash) return { source: "hash", answers: fromHash };
+  const answers: Record<number, UserAnswer> = {};
+  for (const [id, answer] of Object.entries(stored)) {
+    if (answer) answers[Number(id)] = answer;
+  }
+  return { source: "storage", answers };
+}
+
+/** True when saving the shared view would discard a different set already in the browser. */
+export function wouldReplaceStoredAnswers(
+  stored: Readonly<Record<number, UserAnswer | undefined>>,
+  incoming: Readonly<Record<number, UserAnswer | undefined>>,
+): boolean {
+  const saved = encodeAnswers(stored);
+  if (!saved) return false;
+  return saved !== encodeAnswers(incoming);
+}

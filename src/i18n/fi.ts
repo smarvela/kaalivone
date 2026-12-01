@@ -41,6 +41,8 @@ export const fi = {
     resultLabel: "Aineiston tulos",
     keys: "Näppäimet: J jaa, E ei, O ohita, nuolet vaihtavat korttia.",
     unanswered: "Vielä vastaamatta",
+    restart: "Aloita alusta",
+    restartConfirm: "Haluatko varmasti tyhjentää vastauksesi?",
   },
   themes: {
     talous: "Talous",
@@ -67,7 +69,6 @@ export const fi = {
     copied: "Linkki kopioitu",
     shareNote:
       "Linkin hajautusosassa ovat vastauksesi. Selain ei lähetä hajautusta palvelimelle, mutta jokainen, jolle linkin annat, näkee kannat. Älä jaa linkkiä, jos et halua näyttää niitä.",
-    clear: "Tyhjennä vastaukset tästä selaimesta",
     ranked: "Lähimmät",
     excluded: "Poissuljetut",
     excludedNote:
@@ -89,6 +90,7 @@ export const fi = {
     answered: "Vastaamasi äänestykset",
     hashBanner: "Katsot jaetun linkin tuloksia. Niitä ei ole tallennettu tähän selaimeen.",
     saveHash: "Tallenna nämä vastaukset tähän selaimeen",
+    replaceConfirm: "Tämä korvaa tähän selaimeen tallennetut vastaukset. Haluatko jatkaa?",
     backToMine: "Palaa omiin vastauksiini",
     match: "samaa mieltä",
     presentOf: "läsnä",
