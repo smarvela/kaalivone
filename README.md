@@ -54,11 +54,11 @@ Repositoriossa on `Dockerfile` ja `railway.toml`.
 
 1. Luo Railway-projekti ja PostgreSQL.
 2. Aseta palvelun muuttuja `DATABASE_URL` (Railway täyttää sen, jos tietokanta on linkitetty).
-3. Deploy käyttää Dockerfilea. Käynnistys ajaa `prisma migrate deploy` ja sen jälkeen `next start`.
-4. Terveystarkistus on `GET /api/health`.
-5. Aja ingest kerran deployin jälkeen, esimerkiksi Railwayn shellissä: `npm run ingest`.
+3. Deploy käyttää Dockerfilea. Image kopioi `prisma/` ennen `npm ci` -ajoa, koska `postinstall` kutsuu `prisma generate`.
+4. Käynnistys ajaa `prisma migrate deploy` ja sen jälkeen `next start`. Terveystarkistus on `GET /api/health`.
+5. Aja ingest kerran deployin jälkeen Railwayn shellissä tai one-off-komennolla: `npm run ingest`.
 
-Ilman ingest-ajoa palvelu näyttää repositorioon tallennetun snapshotin.
+Tuotantoimage sisältää `scripts/`, `content/`, `src/` ja build-vaiheen `node_modules`-hakemiston (mukana `tsx` ja Prisma). Komento lukee `DATABASE_URL`:n, hakee istuvat edustajat ja tarkistetut äänestykset ja on idempotentti. Ingestiä ei ajeta käynnistyksessä: se kutsuu elävää rajapintaa ja kestää pidempään kuin terveystarkistus. Ilman ingest-ajoa palvelu näyttää repositorioon tallennetun snapshotin.
 
 ## Aineiston rajaus
 
