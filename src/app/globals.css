@@ -2,23 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Dark is the default. The server sends class "dark" on <html>. */
 :root {
+  color-scheme: dark;
+  --paper: 18 17 16;
+  --paper-deep: 44 40 35;
+  --card: 28 25 22;
+  --ink: 244 240 231;
+  --muted: 183 168 152;
+  --line: 122 112 100;
+  --pine: 143 208 188;
+  --pine-deep: 164 221 204;
+  --pine-soft: 28 51 48;
+  --clay: 201 165 122;
+  --on-pine: 16 33 30;
+  --shadow-card: 0 1px 0 rgb(244 240 231 / 0.05), 0 22px 44px -24px rgb(0 0 0 / 0.72);
+}
+
+html:not(.dark) {
   color-scheme: light;
+  --paper: 244 240 231;
+  --paper-deep: 231 224 210;
+  --card: 255 252 247;
+  --ink: 27 24 20;
+  --muted: 94 87 78;
+  --line: 143 132 116;
+  --pine: 20 63 60;
+  --pine-deep: 15 49 46;
+  --pine-soft: 229 240 238;
+  --clay: 109 86 64;
+  --on-pine: 255 255 255;
+  --shadow-card: 0 1px 0 rgb(27 24 20 / 0.04), 0 18px 40px -28px rgb(27 24 20 / 0.45);
+}
+
+html {
+  background: rgb(var(--paper));
 }
 
 body {
   background:
-    radial-gradient(1200px 500px at 10% -10%, rgba(20, 63, 60, 0.08), transparent 55%),
-    #f4f0e7;
+    radial-gradient(1200px 500px at 10% -10%, rgb(var(--pine) / 0.16), transparent 55%),
+    rgb(var(--paper));
 }
 
 :focus-visible {
-  outline: 2px solid #143f3c;
+  outline: 2px solid rgb(var(--pine));
   outline-offset: 3px;
 }
 
 ::selection {
-  background: #c9ddd9;
+  background: rgb(var(--pine-soft));
+  color: rgb(var(--ink));
 }
 
 @media (prefers-reduced-motion: reduce) {

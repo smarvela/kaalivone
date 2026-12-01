@@ -92,7 +92,7 @@ export function ResultsView({ data }: { data: Dataset }) {
       <div className="mx-auto max-w-page rounded-3xl border border-line bg-card p-8 shadow-card">
         <h1 className="font-serif text-4xl">{t.results.emptyTitle}</h1>
         <p className="mt-3 text-lg text-muted">{t.results.empty}</p>
-        <Link href="/aanesta" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-pine px-5 font-medium text-white">
+        <Link href="/aanesta" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-pine px-5 font-medium text-on-pine">
           {t.results.toQuestions}
         </Link>
       </div>
@@ -113,7 +113,7 @@ export function ResultsView({ data }: { data: Dataset }) {
           <div className="mt-3 flex flex-wrap gap-3">
             <button
               type="button"
-              className="min-h-11 rounded-full bg-pine px-4 text-white"
+              className="min-h-11 rounded-full bg-pine px-4 text-on-pine"
               onClick={() => {
                 const stored = loadStoredAnswers();
                 if (wouldReplaceStoredAnswers(stored, answers) && !window.confirm(t.results.replaceConfirm)) return;
@@ -150,7 +150,7 @@ export function ResultsView({ data }: { data: Dataset }) {
           />
         </label>
         <div className="flex flex-wrap gap-3">
-          <button type="button" className="min-h-12 rounded-full bg-ink px-4 text-white" onClick={() => void share()}>
+          <button type="button" className="min-h-12 rounded-full bg-ink px-4 text-paper" onClick={() => void share()}>
             {copied ? t.results.copied : t.results.share}
           </button>
           <RestartButton />

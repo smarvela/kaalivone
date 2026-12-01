@@ -2,18 +2,21 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        paper: "#f4f0e7",
-        "paper-deep": "#e7e0d2",
-        card: "#fffcf7",
-        ink: "#1b1814",
-        muted: "#5e574e",
-        line: "#d9d0c2",
-        pine: "#143f3c",
-        "pine-soft": "#e5f0ee",
-        clay: "#6d5640",
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        "paper-deep": "rgb(var(--paper-deep) / <alpha-value>)",
+        card: "rgb(var(--card) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        pine: "rgb(var(--pine) / <alpha-value>)",
+        "pine-deep": "rgb(var(--pine-deep) / <alpha-value>)",
+        "pine-soft": "rgb(var(--pine-soft) / <alpha-value>)",
+        clay: "rgb(var(--clay) / <alpha-value>)",
+        "on-pine": "rgb(var(--on-pine) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
@@ -24,7 +27,7 @@ const config: Config = {
         wide: "72rem",
       },
       boxShadow: {
-        card: "0 1px 0 rgba(27, 24, 20, 0.04), 0 18px 40px -28px rgba(27, 24, 20, 0.45)",
+        card: "var(--shadow-card)",
       },
     },
   },

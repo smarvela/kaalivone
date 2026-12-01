@@ -192,11 +192,11 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
             </button>
           )}
           {index < total - 1 ? (
-            <button type="button" className="min-h-12 rounded-full bg-ink px-5 font-medium text-white" onClick={() => go(1)}>
+            <button type="button" className="min-h-12 rounded-full bg-ink px-5 font-medium text-paper" onClick={() => go(1)}>
               {t.vote.next}
             </button>
           ) : (
-            <button type="button" className="min-h-12 rounded-full bg-pine px-5 font-medium text-white" onClick={() => router.push("/tulokset")}>
+            <button type="button" className="min-h-12 rounded-full bg-pine px-5 font-medium text-on-pine" onClick={() => router.push("/tulokset")}>
               {t.vote.results}
             </button>
           )}
@@ -233,7 +233,7 @@ function ChoiceButton({
       onClick={onClick}
       className={`min-h-14 rounded-2xl border text-lg font-medium ${
         pressed
-          ? "border-pine bg-pine text-white"
+          ? "border-pine bg-pine text-on-pine"
           : quiet
             ? "border-line bg-paper text-ink hover:bg-paper-deep"
             : "border-line bg-card text-ink hover:border-pine"

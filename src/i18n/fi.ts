@@ -6,6 +6,8 @@ export const fi = {
     method: "Menetelmä",
     sources: "Lähteet",
     start: "Aloita",
+    themeToLight: "Tumma teema käytössä. Vaihda vaaleaan.",
+    themeToDark: "Vaalea teema käytössä. Vaihda tummaan.",
   },
   landing: {
     kicker: "Eduskuntavaalit 18.4.2027",
