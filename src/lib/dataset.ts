@@ -1,24 +1,16 @@
-import { PrismaClient } from "@prisma/client";
 import snapshotJson from "../../data/snapshot.json";
+import { getPrisma } from "./prisma";
 import type { Dataset, StoredBallot, VoteRecord } from "./types";
 
 const snapshot = snapshotJson as Dataset;
-
-const globalForPrisma = globalThis as unknown as { kaalivonePrisma?: PrismaClient };
-
-function prismaClient(): PrismaClient {
-  if (!globalForPrisma.kaalivonePrisma) {
-    globalForPrisma.kaalivonePrisma = new PrismaClient();
-  }
-  return globalForPrisma.kaalivonePrisma;
-}
 
 function isChoice(value: string): value is StoredBallot["choice"] {
   return value === "jaa" || value === "ei" || value === "tyhja" || value === "poissa" || value === "muu";
 }
 
 async function loadFromDatabase(): Promise<Dataset | null> {
-  const prisma = prismaClient();
+  const prisma = getPrisma();
+  if (!prisma) return null;
   const voteCount = await prisma.vote.count();
   if (voteCount === 0) return null;
   const [mps, votes, latest] = await Promise.all([

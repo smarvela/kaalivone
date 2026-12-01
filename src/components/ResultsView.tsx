@@ -11,6 +11,7 @@ import {
   storeAnswers,
   wouldReplaceStoredAnswers,
 } from "@/lib/answers";
+import { beaconOnce } from "@/lib/beacon";
 import { formatCoverage, formatFiDate, initials } from "@/lib/format";
 import { groupOf, percent, scoreMp, sortRanked, type MpScore, type UserAnswer } from "@/lib/matching";
 import type { Dataset, MpRecord, VoteRecord } from "@/lib/types";
@@ -76,7 +77,13 @@ export function ResultsView({ data }: { data: Dataset }) {
     const url = `${window.location.origin}/tulokset#${shareHash(answers)}`;
     await navigator.clipboard.writeText(url);
     setCopied(true);
+    beaconOnce("shared", "/tulokset");
   }
+
+  useEffect(() => {
+    if (!ready || answered === 0) return;
+    beaconOnce("completed", "/tulokset");
+  }, [answered, ready]);
 
   if (!ready) return <p className="text-muted">Ladataan…</p>;
 

@@ -20,7 +20,7 @@ export const fi = {
     resume: "Jatka vastaamista",
     results: "Tulokset",
     privacy:
-      "Vastauksesi jäävät tähän selaimeen. Niitä ei lähetetä palvelimelle, eikä sovellus käytä analytiikkaa, joka tallentaisi kannat. Jaetussa linkissä vastaukset ovat vain osoitteen hajautusosassa.",
+      "Vastauksesi jäävät tähän selaimeen, eikä niitä lähetetä palvelimelle. Jaetussa linkissä vastaukset ovat vain osoitteen hajautusosassa. Anonyymi kävijälaskuri tallentaa sivun, viittaajan verkkotunnuksen, utm-kentät ja laiteluokan. Vastauksia, painotuksia ja hajautusosaa ei kerätä.",
   },
   vote: {
     progress: "Äänestys",
@@ -113,7 +113,7 @@ export const fi = {
     photos: "Valokuvat",
   },
   footer: {
-    privacy: "Vastaukset pysyvät selaimessa.",
+    privacy: "Vastauksia ei lähetetä. Kävijäluvut ovat anonyymejä.",
   },
 } as const;
 

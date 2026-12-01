@@ -88,3 +88,36 @@ model IngestRun {
   ballotCount Int       @default(0)
   note        String?
 }
+
+/// Aggregated anonymous counts. No answers, no IP, no user agent.
+model AnalyticsCounter {
+  id           Int    @id @default(autoincrement())
+  day          String
+  hour         Int
+  kind         String
+  path         String @default("")
+  referrerHost String @default("")
+  utmSource    String @default("")
+  utmMedium    String @default("")
+  utmCampaign  String @default("")
+  device       String @default("")
+  count        Int    @default(0)
+
+  @@unique([day, hour, kind, path, referrerHost, utmSource, utmMedium, utmCampaign, device], map: "AnalyticsCounter_bucket_key")
+  @@index([day])
+}
+
+/// One salted hash per UTC day. The salt is discarded, so the hash cannot be linked to an IP later.
+model AnalyticsVisitor {
+  day         String
+  visitorHash String
+
+  @@id([day, visitorHash])
+  @@index([day])
+}
+
+/// Daily salt used only to hash an IP in memory. Never written to logs. Rows older than the current day are deleted.
+model AnalyticsSalt {
+  day  String @id
+  salt String
+}
