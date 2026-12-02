@@ -1,10 +1,14 @@
 import { createHash } from "node:crypto";
+import type { BillSourceKind } from "./source-notes";
+
+export type { BillSourceKind } from "./source-notes";
+export { KIND_NOTE_FI } from "./source-notes";
 
 /**
  * Official source text for one vote card, fetched from the Eduskunta open data (VaskiData, PTK).
  * The text is cached in content/bill-sources.json so claim generation is reproducible and reviewable.
+ * Hashing stays in this module. Client code must not import it: node:crypto breaks the Next.js browser build.
  */
-export type BillSourceKind = "he-sisalto" | "kaa-valiokunta" | "luottamuslause-ptk";
 
 export type BillSource = {
   aanestysId: number;
@@ -24,15 +28,6 @@ export type BillSource = {
 };
 
 export type BillSourceFile = { items: BillSource[] };
-
-export const KIND_NOTE_FI: Record<BillSourceKind, string> = {
-  "he-sisalto":
-    "Hallituksen esityksen kohta «Esityksen pääasiallinen sisältö» eduskunnan avoimesta datasta. Valiokunta on voinut muuttaa ehdotusta käsittelyssä. Äänestys voi koskea vain osaa esityksen lakiehdotuksista, jolloin otsikko ja kysymys kertovat rajauksen.",
-  "kaa-valiokunta":
-    "Kansalaisaloitteen sisällön kuvaus lakivaliokunnan mietinnössä. Jaa tarkoittaa aloitteen hyväksymistä, Ei sen hylkäämistä.",
-  "luottamuslause-ptk":
-    "Täysistunnon pöytäkirjan kohta, jossa on Joona Räsäsen epäluottamuslauseehdotus valtioneuvostolle talousarvion hyväksymisen jälkeen. Jaa on luottamuslause valtioneuvostolle eli ehdotuksen hylkääminen. Ei tukee Räsäsen epäluottamuslausetta.",
-};
 
 export function textHash(text: string): string {
   return createHash("sha256").update(text).digest("hex");

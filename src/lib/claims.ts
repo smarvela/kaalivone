@@ -1,5 +1,6 @@
 import type { CuratedVote } from "../../content/curated-votes";
-import { KIND_NOTE_FI, type BillSource } from "./bill-sources";
+import type { BillSource } from "./bill-sources";
+import { KIND_NOTE_FI } from "./source-notes";
 
 /** One offline Grok draft. Empty claim/summary means the model has not run. */
 export type AiClaimRecord = {
