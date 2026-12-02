@@ -12,6 +12,7 @@ import {
   wouldReplaceStoredAnswers,
 } from "@/lib/answers";
 import { beaconOnce } from "@/lib/beacon";
+import { visibleCopy } from "@/lib/claims";
 import { formatCoverage, formatFiDate, initials } from "@/lib/format";
 import { groupOf, percent, scoreMp, sortRanked, type MpScore, type UserAnswer } from "@/lib/matching";
 import type { Dataset, MpRecord, VoteRecord } from "@/lib/types";
@@ -294,7 +295,7 @@ function List({
                     return (
                       <li key={vote.aanestysId} className="grid gap-2 py-3 text-sm sm:grid-cols-[1fr_auto]">
                         <div>
-                          <p className="font-medium">{vote.questionFi}</p>
+                          <p className="font-medium">{visibleCopy({ ...vote, ai: vote.ai ?? null }).claim}</p>
                           <p className="text-muted">
                             {formatFiDate(vote.votedOn)} · {vote.matterId}
                             {ballot ? ` · ${t.results.partyAtVote} ${ballot.partyCode}` : ""}

@@ -11,6 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "ingest": "tsx scripts/ingest.ts",
+    "fetch-sources": "tsx scripts/fetch-sources.ts",
+    "summarize": "tsx scripts/summarize.ts",
     "postinstall": "prisma generate"
   },
   "engines": {

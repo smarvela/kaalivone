@@ -1,6 +1,10 @@
+import claimsJson from "../../content/ai-claims.json";
 import snapshotJson from "../../data/snapshot.json";
+import type { AiClaimFile } from "./claims";
 import { getPrisma } from "./prisma";
 import type { Dataset, StoredBallot, VoteRecord } from "./types";
+
+const claimsFile = claimsJson as AiClaimFile;
 
 const snapshot = snapshotJson as Dataset;
 
@@ -93,17 +97,25 @@ async function loadFromDatabase(): Promise<Dataset | null> {
   };
 }
 
+function attachClaims(data: Dataset): Dataset {
+  const byId = new Map(claimsFile.items.map((item) => [item.aanestysId, item]));
+  return {
+    ...data,
+    votes: data.votes.map((vote) => ({ ...vote, ai: byId.get(vote.aanestysId) ?? null })),
+  };
+}
+
 export async function getDataset(): Promise<Dataset> {
-  if (!process.env.DATABASE_URL) return snapshot;
+  if (!process.env.DATABASE_URL) return attachClaims(snapshot);
   try {
     const fromDb = await loadFromDatabase();
-    if (fromDb && fromDb.voteCount > 0) return fromDb;
+    if (fromDb && fromDb.voteCount > 0) return attachClaims(fromDb);
   } catch (error) {
     console.error("Database unavailable, using the snapshot.", error);
   }
-  return snapshot;
+  return attachClaims(snapshot);
 }
 
 export function getSnapshot(): Dataset {
-  return snapshot;
+  return attachClaims(snapshot);
 }

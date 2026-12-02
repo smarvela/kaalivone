@@ -15,6 +15,8 @@ Aineisto on **CC Nimeä 4.0**. Lähde on ilmoitettava. Sovellus näyttää maini
 
 Vastaukset pysyvät selaimessa (`localStorage`). Niitä ei lähetetä palvelimelle. Jakolinkki kirjoittaa vastaukset vain osoitteen hajautusosaan (`#`), jota selain ei lähetä palvelimelle, eikä jaettu linkki korvaa selaimeen tallennettuja vastauksia ilman erillistä vahvistusta. Äänestysnäkymässä ja tulossivulla painike **Aloita alusta** tyhjentää tallennetut vastaukset, tärkeät ja ratkaisevat merkinnät sekä osoitteen hajautusosan ja palaa ensimmäiseen korttiin. Väriteema on oletuksena tumma. Otsikon painike vaihtaa vaaleaan, ja valinta säilyy avaimessa `kaalivone.theme`.
 
+Äänestyskortin pääväite on ihmisen tarkistama kysymys. Tekoälytiivistelmät syntyvät erillisellä komennolla `npm run summarize` (xAI, malli `XAI_MODEL`, oletus `grok-4.7`) ja tallentuvat tiedostoon `content/ai-claims.json`. Sivupyyntö ei kutsu rajapintaa. Tyhjä tai tarkistamaton tiivistelmä ei korvaa ihmisen kysymystä. Julkaisu vaatii, että ihminen tarkistaa Jaa-suunnan ja asettaa riville `reviewed: true`. Suunnitelma ja komennot ovat tiedostossa `docs/ai-claims-plan.md`.
+
 Kävijätilasto on oma ja evästeetön. Selain lähettää `navigator.sendBeacon`-kutsulla polun, viittaajan verkkotunnuksen, utm-kentät ja suppilovaiheen. Palvelin lisää laiteluokan eikä tallenna selainta, ip-osoitetta, vastauksia eikä hajautusosaa. Kävijätiiviste suolataan UTC-vuorokaudeksi. Ilman `DATABASE_URL`-muuttujaa laskuri ei tee mitään. Sivu `/tilastot` vastaa 404, ellei `STATS_TOKEN` täsmää kyselyparametriin `token` tai Basic-autentikoinnin salasanaan. Basic-autentikointi pitää salaisuuden poissa osoitteesta. Kyselyparametri näkyy selaimen osoitteessa, joten sitä ei kannata jakaa.
 
 Ruotsinkielinen käyttöliittymä voidaan lisätä myöhemmin: merkkijonot ovat tiedostossa `src/i18n/fi.ts` ja tyyppi on `Messages`.
@@ -55,7 +57,7 @@ Vertailun yksikkötestit ovat tiedostossa `src/lib/matching.test.ts`.
 Repositoriossa on `Dockerfile` ja `railway.toml`.
 
 1. Luo Railway-projekti ja PostgreSQL.
-2. Aseta palvelun muuttuja `DATABASE_URL` (Railway täyttää sen, jos tietokanta on linkitetty) ja `STATS_TOKEN` (satunnainen salaisuus tilastosivulle).
+2. Aseta palvelun muuttuja `DATABASE_URL` (Railway täyttää sen, jos tietokanta on linkitetty) ja `STATS_TOKEN` (satunnainen salaisuus tilastosivulle). `XAI_API_KEY` ei ole tarpeen käynnissä olevalle sivustolle.
 3. Deploy käyttää Dockerfilea. Image kopioi `prisma/` ennen `npm ci` -ajoa, koska `postinstall` kutsuu `prisma generate`.
 4. Käynnistys ajaa `prisma migrate deploy` ja sen jälkeen `next start`. Terveystarkistus on `GET /api/health`.
 5. Aja ingest kerran deployin jälkeen Railwayn shellissä tai one-off-komennolla: `npm run ingest`.
