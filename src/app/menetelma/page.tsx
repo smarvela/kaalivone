@@ -20,9 +20,10 @@ export default function MethodPage() {
           <h2 className="font-serif text-2xl">Piste</h2>
           <p className="mt-2">
             Jos sekä käyttäjä että edustaja äänestivät Jaa tai Ei, sama valinta on yhtenevyys 1 ja eri valinta 0.
-            Ohitettu äänestys jää kokonaan pois. Tärkeäksi merkitty ääni saa painon {IMPORTANT_WEIGHT}, muut painon{" "}
-            {NORMAL_WEIGHT}. Piste on painotetun yhtenevyyden osuus niistä painoista, joissa edustaja oli paikalla ja
-            antoi Jaa- tai Ei-äänen.
+            Ohitettu äänestys jää kokonaan pois. Jokaisella mukaan tulevalla äänellä on paino: tavallisesti{" "}
+            {NORMAL_WEIGHT}, tärkeäksi merkittynä {IMPORTANT_WEIGHT}. Piste on painotetun yhtenevyyden osuus niistä
+            painoista, joissa edustaja oli paikalla ja antoi Jaa- tai Ei-äänen. Tärkeän ja ratkaisevan merkinnän ero
+            on seuraavassa kohdassa.
           </p>
         </section>
         <section>
@@ -34,12 +35,23 @@ export default function MethodPage() {
           </p>
         </section>
         <section>
-          <h2 className="font-serif text-2xl">Ratkaiseva ääni</h2>
+          <h2 className="font-serif text-2xl">Tärkeä ja ratkaiseva</h2>
           <p className="mt-2">
-            Ratkaiseva merkintä ei muuta painoa. Jos edustaja äänesti ratkaisevassa kohdassa toisin (Jaa vastaan Ei),
-            hänet näytetään erillään poissuljetuissa, ja eroava äänestys nimetään. Poissaolo tai tyhjä ääni
-            ratkaisevassa kohdassa ei siirrä poissuljettuihin, koska edustaja ei äänestänyt toisin. Sama ääni voi olla
-            sekä tärkeä että ratkaiseva.
+            Äänestyskortissa voi merkitä kysymyksen tärkeäksi, ratkaisevaksi, molemmiksi tai ei kummaksikaan.
+            Merkinnän voi valita ennen Jaa- tai Ei-vastausta tai muuttaa jälkeenpäin. Ohitettu äänestys ei saa
+            kumpaakaan merkintää.
+          </p>
+          <p className="mt-2">
+            Tärkeä muuttaa painoa, ratkaiseva ei. Tärkeäksi merkitty Jaa- tai Ei-ääni lasketaan pisteeseen painolla{" "}
+            {IMPORTANT_WEIGHT}, merkitsemätön painolla {NORMAL_WEIGHT}. Tärkeä äänestys vaikuttaa siis kaksinkertaisesti
+            sekä yhtenevyyteen että jakajaan, mutta se ei siirrä ketään pois listalta.
+          </p>
+          <p className="mt-2">
+            Ratkaiseva merkintä ei muuta painoa. Jos edustaja äänesti ratkaisevassa äänestyksessä toisin (Jaa vastaan
+            Ei), hänet näytetään tuloksissa poissuljetuissa, ja eroava äänestys nimetään. Poissaolo tai tyhjä ääni
+            ratkaisevassa kohdassa ei siirrä poissuljettuihin, koska edustaja ei äänestänyt toisin. Sama äänestys voi
+            olla sekä tärkeä että ratkaiseva: se painaa kaksinkertaisesti, ja eri Jaa- tai Ei-ääni siirtää edustajan
+            poissuljettuihin.
           </p>
         </section>
         <section>

@@ -149,7 +149,11 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
           </p>
         )}
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-2" role="group" aria-label={copy.claim}>
+        <div className="mt-8 grid w-full grid-cols-2 gap-2 sm:max-w-sm" role="group" aria-label={`${t.vote.important} ja ${t.vote.decisive}`}>
+          <Flag label={t.vote.important} pressed={important} onClick={() => toggle("important")} />
+          <Flag label={t.vote.decisive} pressed={decisive} onClick={() => toggle("decisive")} />
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2" role="group" aria-label={copy.claim}>
           <ChoiceButton pressed={choice === "jaa"} onClick={() => choose("jaa")}>
             {t.vote.jaa}
           </ChoiceButton>
@@ -203,10 +207,6 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
                 {t.vote.matter}
               </a>
             </p>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Flag label={t.vote.important} hint={t.vote.importantHint} pressed={important} onClick={() => toggle("important")} />
-              <Flag label={t.vote.decisive} hint={t.vote.decisiveHint} pressed={decisive} onClick={() => toggle("decisive")} />
-            </div>
             <p className="text-muted">{vote.backgroundFi}</p>
           </div>
         </details>
@@ -264,12 +264,10 @@ function ChoiceButton({
 
 function Flag({
   label,
-  hint,
   pressed,
   onClick,
 }: {
   label: string;
-  hint: string;
   pressed: boolean;
   onClick: () => void;
 }) {
@@ -277,11 +275,13 @@ function Flag({
     <button
       type="button"
       aria-pressed={pressed}
+      aria-label={label}
       onClick={onClick}
-      className={`min-h-14 rounded-2xl border px-4 text-left ${pressed ? "border-pine bg-pine-soft" : "border-line bg-card"}`}
+      className={`flex min-h-11 items-center justify-center rounded-xl border px-3 text-sm font-medium ${
+        pressed ? "border-pine bg-pine-soft text-ink" : "border-line bg-card text-ink hover:border-pine"
+      }`}
     >
-      <span className="block font-medium">{label}</span>
-      <span className="block text-sm text-muted">{hint}</span>
+      {label}
     </button>
   );
 }
