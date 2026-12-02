@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { RestartButton } from "@/components/RestartButton";
 import { getMessages } from "@/i18n";
@@ -20,6 +20,9 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
   const [answers, setAnswers] = useState<Record<number, UserAnswer>>({});
   const [drafts, setDrafts] = useState<Record<number, Draft>>({});
   const [ready, setReady] = useState(false);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const hasMountedRef = useRef(false);
 
   useEffect(() => {
     setAnswers((prev) => ({ ...loadStoredAnswers(), ...prev }));
@@ -53,6 +56,14 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
     // choose/go close over the current card; rebinding each card is intended.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, vote?.aanestysId, answers, drafts]);
+
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    revealProgress(progressRef.current, headingRef.current);
+  }, [index]);
 
   if (!vote) {
     return <p className="text-muted">Aineistoa ei ole vielä ladattu.</p>;
@@ -119,7 +130,7 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
 
   return (
     <div className="mx-auto max-w-page">
-      <div className="mb-4 flex items-center justify-between gap-3 text-sm text-muted">
+      <div ref={progressRef} className="mb-2 flex items-center justify-between gap-3 text-sm text-muted sm:mb-4">
         <p>
           {t.vote.progress} {index + 1} / {total}
         </p>
@@ -128,7 +139,7 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
         </p>
       </div>
       <div
-        className="mb-6 h-1.5 overflow-hidden rounded-full bg-paper-deep"
+        className="mb-4 h-1.5 overflow-hidden rounded-full bg-paper-deep sm:mb-6"
         role="progressbar"
         aria-valuemin={1}
         aria-valuemax={total}
@@ -138,10 +149,17 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
         <div className="h-full bg-pine" style={{ width: `${((index + 1) / total) * 100}%` }} />
       </div>
 
-      <article key={vote.aanestysId} className="rounded-3xl border border-line bg-card p-5 shadow-card sm:p-8">
-        <h1 lang="fi" className="hyphens-auto break-words font-serif text-3xl leading-tight text-ink [overflow-wrap:anywhere] sm:text-4xl">{copy.claim}</h1>
+      <article key={vote.aanestysId} className="rounded-3xl border border-line bg-card p-4 shadow-card sm:p-8">
+        <h1
+          ref={headingRef}
+          lang="fi"
+          tabIndex={-1}
+          className="hyphens-auto break-words font-serif text-2xl leading-tight text-ink [overflow-wrap:anywhere] sm:text-3xl"
+        >
+          {copy.claim}
+        </h1>
         {copy.fromAi && (
-          <p className="mt-4 text-sm text-muted">
+          <p className="mt-2 text-sm text-muted sm:mt-4">
             {t.vote.aiLabel}.{" "}
             <a className="underline decoration-line underline-offset-4 hover:text-pine" href={vote.votePageUrl} target="_blank" rel="noreferrer">
               {t.vote.aiSource}
@@ -149,11 +167,11 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
           </p>
         )}
 
-        <div className="mx-auto mt-8 grid w-full max-w-sm grid-cols-2 gap-2" role="group" aria-label={`${t.vote.important} ja ${t.vote.decisive}`}>
+        <div className="mx-auto mt-4 grid w-full max-w-sm grid-cols-2 gap-2 sm:mt-8" role="group" aria-label={`${t.vote.important} ja ${t.vote.decisive}`}>
           <Flag label={t.vote.important} pressed={important} onClick={() => toggle("important")} />
           <Flag label={t.vote.decisive} pressed={decisive} onClick={() => toggle("decisive")} />
         </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2" role="group" aria-label={copy.claim}>
+        <div className="mt-2 grid gap-2 sm:mt-3 sm:grid-cols-2 sm:gap-3" role="group" aria-label={copy.claim}>
           <ChoiceButton pressed={choice === "jaa"} onClick={() => choose("jaa")}>
             {t.vote.jaa}
           </ChoiceButton>
@@ -170,7 +188,7 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
           {t.vote.skip}
         </button>
 
-        <details className="mt-6 rounded-2xl border border-line bg-paper px-4 py-3">
+        <details className="mt-4 rounded-2xl border border-line bg-paper px-4 py-2 sm:mt-6 sm:py-3">
           <summary className="cursor-pointer py-2 font-medium text-ink">{t.vote.more}</summary>
           <div className="mt-3 space-y-4 text-sm leading-relaxed">
             {copy.summaryFromAi && (
@@ -261,7 +279,7 @@ function ChoiceButton({
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className={`min-h-20 rounded-2xl border text-2xl font-medium ${
+      className={`min-h-16 rounded-2xl border text-2xl font-medium sm:min-h-20 ${
         pressed ? "border-pine bg-pine text-on-pine" : "border-line bg-card text-ink hover:border-pine"
       }`}
     >
@@ -299,4 +317,14 @@ function Flag({
       {label}
     </button>
   );
+}
+
+function revealProgress(progress: HTMLElement | null, heading: HTMLElement | null) {
+  if (!progress) return;
+  const header = document.querySelector("header");
+  const headerHeight = header instanceof HTMLElement ? header.getBoundingClientRect().height : 0;
+  const top = window.scrollY + progress.getBoundingClientRect().top - headerHeight;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+  heading?.focus({ preventScroll: true });
 }

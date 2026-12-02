@@ -49,7 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Analytics />
         </Suspense>
         <SiteHeader />
-        <main id="sisalto" className="mx-auto max-w-wide px-4 py-8 sm:py-12">
+        <main id="sisalto" className="mx-auto max-w-wide px-4 py-4 sm:py-12">
           {children}
         </main>
         <SiteFooter attribution={ATTRIBUTION} />
