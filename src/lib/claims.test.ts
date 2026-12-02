@@ -22,21 +22,23 @@ import { DEFAULT_XAI_MODEL, XAI_CHAT_URL, xaiJsonCompletion } from "./xai";
 const claimsFile = JSON.parse(readFileSync(new URL("../../content/ai-claims.json", import.meta.url), "utf8")) as AiClaimFile;
 
 describe("ai claim file", () => {
-  it("holds an empty, unreviewed draft for every curated vote and no invented text", () => {
-    expect(claimsFile.model).toBeNull();
-    expect(claimsFile.generatedAt).toBeNull();
+  it("holds an unreviewed Grok draft for every curated vote and does not publish it", () => {
+    expect(claimsFile.model).toBe("grok-4.7");
     expect(claimsFile.items.map((item) => item.aanestysId).sort((a, b) => a - b)).toEqual(
       curatedVotes.map((vote) => vote.aanestysId).sort((a, b) => a - b),
     );
     for (const card of curatedVotes) {
       const item = claimsFile.items.find((row) => row.aanestysId === card.aanestysId);
-      expect(item?.claim).toBe("");
-      expect(item?.summary).toBe("");
+      expect(item?.claim.length).toBeGreaterThan(12);
+      expect(item?.summary.length).toBeGreaterThan(40);
       expect(item?.aiGenerated).toBe(true);
       expect(item?.reviewed).toBe(false);
-      expect(item?.polarity).toBe("unchecked");
-      expect(item?.model).toBeNull();
+      expect(item?.polarity).toBe("aligned");
+      expect(item?.model).toBe("grok-4.7");
       expect(item?.sourceHash).toBe(sourceHash(sourcePacket(card)));
+      const shown = visibleCopy({ questionFi: card.questionFi, backgroundFi: card.backgroundFi, ai: item ?? null });
+      expect(shown.fromAi).toBe(false);
+      expect(shown.claim).toBe(card.questionFi);
     }
   });
 });
