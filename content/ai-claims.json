@@ -40,15 +40,15 @@
     },
     {
       "aanestysId": 51355,
-      "claim": "Vuoden 2024 jakeluvelvoite alennetaan 13,5 prosenttiin.",
-      "summary": "Uusiutuvien polttoaineiden käytön edistämisestä liikenteessä annettua lakia muutettaisiin niin, että vuoden 2024 jakeluvelvoite alennetaan 13,5 prosenttiin. Lisäksi vuoden 2024 lisävelvoite alennettaisiin 2 prosenttiyksikköön ja vuoden 2025 lisävelvoite 3 prosenttiyksikköön. Lakiin lisättäisiin säännöksiä ravinto- ja rehukasveista tuotettujen biopolttoaineiden ja biokaasun osuuden asteittaisesta laskemisesta nollaan prosenttiin, ja laki on tarkoitettu tulemaan voimaan 1.1.2024.",
+      "claim": "Liikenteen jakeluvelvoite, eli uusiutuvien polttoaineiden vaadittu osuus, alenee vuonna 2024 13,5 prosenttiin.",
+      "summary": "Esityksessä muutettaisiin uusiutuvien polttoaineiden käytön edistämisestä liikenteessä annettua lakia niin, että vuoden 2024 jakeluvelvoitetta alennettaisiin 13,5 prosenttiin. Samalla vuoden 2024 lisävelvoite alennettaisiin 2 prosenttiyksikköön ja vuoden 2025 lisävelvoite 3 prosenttiyksikköön; tavoitteena on hillitä liikennepolttoaineiden hintojen nousua. Lakiin lisättäisiin myös säännökset sellaisten ravinto- ja rehukasveista tuotettujen biopolttoaineiden ja biokaasun, joihin liittyy suuria epäsuoran maankäytön muutoksen riskejä, osuuden asteittaisesta laskemisesta nollaan, ja laki on tarkoitettu tulemaan voimaan 1.1.2024.",
       "aiGenerated": true,
       "reviewed": false,
       "model": "grok-4.7",
       "generatedOn": "2026-12-02",
       "sourceHash": "a195c62d529bb89c0d122f0fac66ed3b069852654f6ee40b90fe448785755e0b",
-      "polarity": "mismatch",
-      "polarityNote": "Väite tai tiivistelmä ei perustu kokonaan lähdetekstiin. Jaa tarkoittaa esityksen hyväksymistä, ja väite kuvaa sen mukaista vuoden 2024 jakeluvelvoitteen alentamista 13,5 prosenttiin. Tiivistelmä kuitenkin laajentaa lähdettä jättämällä pois ehdon, että nollaan laskeminen koskee vain ravinto- ja rehukasveista tuotettuja biopolttoaineita ja biokaasua, joihin liittyy suuria epäsuoran maankäytön muutoksen riskejä."
+      "polarity": "aligned",
+      "polarityNote": "Väite kuvaa Jaa-vaihtoehdon hyväksymän muutoksen: vuoden 2024 jakeluvelvoite alennetaan 13,5 prosenttiin. Tiivistelmän luvut, lisävelvoitteet, hintatavoite, biopolttoainesäännökset ja voimaantulo vastaavat lähdetekstiä ilman sisältömuutoksia."
     },
     {
       "aanestysId": 51393,
@@ -112,15 +112,15 @@
     },
     {
       "aanestysId": 52955,
-      "claim": "Ilman huoltajaa tulleiden nuorten aikuistumisen tuen yläikäraja lasketaan 25 ikävuodesta 23 ikävuoteen.",
-      "summary": "Kotoutumisen edistämisestä annettua lakia muutettaisiin niin, että alaikäisinä ilman huoltajaa tulleiden nuorten aikuistumisen tuen yläikäraja laskee 25 ikävuodesta 23 ikävuoteen. Kansainvälistä suojelua saavien ja eräiden muiden sekä heidän perheenjäsentensä palveluista kunnille ja hyvinvointialueille maksettavan laskennallisen korvauksen korvausaikaa lyhennettäisiin, ja kunta tai työvoimaviranomainen voisi periä kotoutuja-asiakkaalta maksun käyttämättä jätetystä palvelusta tulkitsemiskustannuksista. Lait on tarkoitettu tulemaan pääosin voimaan 1.1.2025, mutta kotoutumislain 27 ja 49 §:n muutos jo 1.7.2024.",
+      "claim": "Alaikäisinä ilman huoltajaa tulleiden nuorten aikuistumisen tuen yläikäraja lasketaan 25 vuodesta 23 vuoteen.",
+      "summary": "Kotoutumisen edistämisestä annettua lakia muutettaisiin niin, että alaikäisinä ilman huoltajaa tulleiden nuorten aikuistumisen tuen yläikäraja laskettaisiin 25 ikävuodesta 23 ikävuoteen. Kansainvälistä suojelua saavien ja eräiden muiden sekä heidän perheenjäsentensä palveluista kunnille ja hyvinvointialueille maksettavan laskennallisen korvauksen korvausaikaa lyhennettäisiin, ja kunta tai työvoimaviranomainen voisi periä kotoutuja-asiakkaalta maksun käyttämättä jätetystä palvelusta tulkitsemiskustannuksista. Lait on tarkoitettu tulemaan pääosin voimaan 1.1.2025, mutta kotoutumislain 27 ja 49 §:n muutos jo 1.7.2024.",
       "aiGenerated": true,
       "reviewed": false,
       "model": "grok-4.7",
       "generatedOn": "2026-12-02",
       "sourceHash": "694276473697acaf5dba0e769dc1b94f5d97754e7a1b6de0f956a2efe55df61f",
-      "polarity": "mismatch",
-      "polarityNote": "Väite tai tiivistelmä ei perustu kokonaan lähdetekstiin. Väite kuvaa Jaa-äänen hyväksymää ikärajan laskua, joten suunta vastaa virallista Jaata. Väitteestä puuttuu lähteen ehto alaikäisinä tulleista, joten se muuttaa kohderyhmää eikä ole täysin lähdetuen mukainen."
+      "polarity": "aligned",
+      "polarityNote": "Väite kuvaa esityksen mukaista yläikärajan laskua, joka kuuluu Jaa-vaihtoehdon hyväksymään muutokseen. Väitteen ja tiivistelmän asiasisältö löytyy lähdetekstistä ilman lisättyjä tai muutettuja tietoja."
     },
     {
       "aanestysId": 52965,
@@ -148,15 +148,15 @@
     },
     {
       "aanestysId": 53107,
-      "claim": "Hyvinvointialueiden ja valtion neuvottelusääntely yhtenäistetään ja siirretään hyvinvointialueesta annettuun lakiin.",
-      "summary": "Hyvinvointialueiden ja valtion välisiä neuvottelukuntia ja neuvotteluita sekä valtioneuvoston asettamia valtakunnallisia strategisia tavoitteita koskevat säännökset yhtenäistettäisiin ja siirrettäisiin hyvinvointialueesta annettuun lakiin. Lakiin lisättäisiin täsmennetyt säännökset valtiovarainministeriön tehtävistä hyvinvointialueiden ohjauksessa. Ehdotetut lait on tarkoitettu tulemaan voimaan mahdollisimman pian.",
+      "claim": "Hyvinvointialueiden valtionohjaus yhtenäistetään ja sovitetaan talous- ja finanssipoliittisiin tavoitteisiin.",
+      "summary": "Hyvinvointialueiden ja valtion neuvotteluita sekä valtioneuvoston asettamia valtakunnallisia strategisia tavoitteita koskevat säännökset yhtenäistettäisiin ja siirrettäisiin hyvinvointialueesta annettuun lakiin. Lakiin lisättäisiin täsmennetyt säännökset valtiovarainministeriön tehtävistä alueiden ohjauksessa. Tavoitteena on yhtenäistää alueiden valtionohjausta, selkeyttää valtiovarainministeriön roolia ja varmistaa, että ohjaus on yhteensopivaa talous- ja finanssipoliittisten tavoitteiden kanssa.",
       "aiGenerated": true,
       "reviewed": false,
       "model": "grok-4.7",
       "generatedOn": "2026-12-02",
       "sourceHash": "781cadde8cbdc7fe13c6caee25ab9f7c7273459bb27211e3a94d34c4f892b763",
       "polarity": "aligned",
-      "polarityNote": "Jaa tarkoittaa esityksen hyväksymistä, ja väite kuvaa juuri sitä, että neuvottelusääntely yhtenäistetään ja siirretään hyvinvointialueesta annettuun lakiin. Väite ja tiivistelmä vastaavat lähdetekstiä eivätkä lisää siihen uusia toimijoita, lukuja tai ehtoja."
+      "polarityNote": "Jaa tarkoittaa esityksen hyväksymistä, ja väite kuvaa sen mukaista valtionohjauksen yhtenäistämistä ja yhteensovittamista talous- ja finanssipoliittisiin tavoitteisiin. Väitteen ja tiivistelmän asiasisältö löytyy lähdetekstistä ilman lisättyjä tai muutettuja tietoja."
     },
     {
       "aanestysId": 53115,
@@ -208,15 +208,15 @@
     },
     {
       "aanestysId": 53171,
-      "claim": "EU- ja ETA-maiden ulkopuolisilta perittävien lukuvuosimaksujen tulee kattaa koulutuksen kustannukset.",
+      "claim": "Vieraskielisessä tutkintokoulutuksessa EU- ja ETA-maiden ulkopuolisten lukuvuosimaksujen tulee kattaa kustannukset.",
       "summary": "Vieraskielisessä tutkintokoulutuksessa EU- ja ETA-maiden ulkopuolisilta korkeakouluopiskelijoilta perittävien lukuvuosimaksujen tulisi kattaa koulutuksen järjestämisestä aiheutuneet kustannukset. Opiskelijan oleskeluluvalla maahan tullut säilyisi maksuvelvollisena, mutta tilapäistä suojelua saavat eivät olisi jatkossa lukuvuosimaksuvelvollisia. Lukuvuosimaksujen suuruutta koskevat säännökset on tarkoitettu tulemaan voimaan 1.8.2026.",
       "aiGenerated": true,
       "reviewed": false,
       "model": "grok-4.7",
       "generatedOn": "2026-12-02",
       "sourceHash": "d53ddd159458463b6d163877eacd9e89733cf7f25b6794bd79c70f69584c1e80",
-      "polarity": "mismatch",
-      "polarityNote": "Väite tai tiivistelmä ei perustu kokonaan lähdetekstiin. Väite on samansuuntainen kuin esityksen hyväksyminen, mutta se jättää pois lähteen rajauksen vieraskieliseen tutkintokoulutukseen ja siten laajentaa maksuvelvollisuuden ehtoa."
+      "polarity": "aligned",
+      "polarityNote": "Väite kuvaa esityksen mukaista täyskatteellisuutta, jonka hyväksyminen on virallinen Jaa-vaihtoehto. Väite ja tiivistelmä vastaavat lähdetekstin sisältöä maksuista, oleskeluluvasta, tilapäisestä suojelusta ja 1.8.2026 voimaantulosta."
     },
     {
       "aanestysId": 53207,
@@ -292,15 +292,15 @@
     },
     {
       "aanestysId": 53586,
-      "claim": "Sovittelijan on turvattava kansantalouden kokonaisetu ja palkanmuodostuksen toimivuus.",
-      "summary": "Työriitojen sovittelusta annettua lakia muutettaisiin niin, että sovittelijan on meneteltävä kansantalouden kokonaisedun turvaamiseksi siten, että palkanmuodostus toimii mahdollisimman hyvin eikä työmarkkinoiden toimivuus vaarannu. Sovittelija ohjaisi osapuolia Suomen kilpailukyvyn ja hyvin toimivan palkanmuodostuksen kannalta tasapainoisiin ratkaisuihin myös sovintoehdotusta antaessaan. Valtakunnansovittelija tai hänen määräämänsä sovittelija toimisi sovittelulautakunnan puheenjohtajana, ja laki on tarkoitettu tulemaan voimaan 1.12.2024.",
+      "claim": "Sovittelijan on ohjattava osapuolia kilpailukyvyn ja toimivan palkanmuodostuksen kannalta tasapainoisiin ratkaisuihin.",
+      "summary": "Työriitojen sovittelijan tulisi menetellä kansantalouden kokonaisedun turvaamiseksi siten, että palkanmuodostus toimii mahdollisimman hyvin eikä työmarkkinoiden toimivuus vaarannu. Sovittelija ohjaisi osapuolia Suomen kilpailukyvyn ja hyvin toimivan palkanmuodostuksen kannalta tasapainoisiin ratkaisuihin myös sovintoehdotusta antaessaan. Sovittelulautakunta sidottaisiin samaan sääntelyyn, valtakunnansovittelija tai hänen määräämänsä toimisi sen puheenjohtajana, ja laki on tarkoitettu tulemaan voimaan 1.12.2024.",
       "aiGenerated": true,
       "reviewed": false,
       "model": "grok-4.7",
       "generatedOn": "2026-12-02",
       "sourceHash": "9f484521848a9661a9d8cb20dee8d0fd41dc1d2c946aca63022ef74da239bc1e",
       "polarity": "aligned",
-      "polarityNote": "Väite kuvaa hallituksen esityksen mukaista sovittelijan velvollisuutta, jonka Jaa-ääni hyväksyisi. Väitteen ja tiivistelmän asiasisältö, toimijat, ehdot ja voimaantulopäivä löytyvät lähdetekstistä."
+      "polarityNote": "Väite kuvaa esityksen hyväksymisen sisältöä samansuuntaisesti virallisen Jaa-vaihtoehdon kanssa. Väitteen ja tiivistelmän asiasisältö, mukaan lukien sovittelijan ohjausvelvollisuus, lautakunnan sääntely ja puheenjohtajuus sekä voimaantulo 1.12.2024, löytyy lähdetekstistä ilman lisättyä tietoa."
     },
     {
       "aanestysId": 55318,
@@ -352,15 +352,15 @@
     },
     {
       "aanestysId": 55921,
-      "claim": "Toimeentulotuen perusosaa leikataan 18 vuotta täyttäneiltä kolme tai noin kaksi prosenttia.",
-      "summary": "18 vuotta täyttäneiden toimeentulotuen perusosaa leikattaisiin kolme prosenttia yksin asuvien ja vanhempansa luona asuvien osalta sekä noin kaksi prosenttia muiden osalta, ja 150 euron ansiotulovähennys poistettaisiin. Perusosaa voitaisiin alentaa 50 prosentilla, jos hakija ei ilmoittaudu työttömäksi kokoaikatyön hakijaksi tai hae ensisijaisia etuuksia, jos alentaminen ei vaaranna välttämätöntä toimeentuloa eikä ole kohtuuton. Ehdotetut lait on tarkoitettu tulemaan pääosin voimaan 1.2.2026.",
+      "claim": "Täysi-ikäisten toimeentulotuen perusosaa leikataan 3 prosenttia yksin tai vanhemman luona asuvilta, noin 2 prosenttia muilta.",
+      "summary": "18 vuotta täyttäneiden yksin asuvien ja vanhempansa luona asuvien toimeentulotuen perusosaa leikattaisiin kolme prosenttia ja muiden 18 vuotta täyttäneiden perusosaa noin kaksi prosenttia. 18 vuotta täyttäneiltä poistettaisiin myös 150 euron ansiotulovähennys sekä muiden vähäisiksi katsottavien tulojen ja avustusten etuoikeus. Ehdotetut lait on tarkoitettu tulemaan pääosin voimaan 1.2.2026.",
       "aiGenerated": true,
       "reviewed": false,
       "model": "grok-4.7",
       "generatedOn": "2026-12-02",
       "sourceHash": "b76bc2afaac9a96c21beecbf5a565c43228f4d98e4a350b567426fb5bec98ca6",
-      "polarity": "mismatch",
-      "polarityNote": "Väite tai tiivistelmä ei perustu kokonaan lähdetekstiin. Jaa hyväksyisi esityksen, joka leikkaa 18 vuotta täyttäneiden perusosaa kuvatusti, joten väite on samansuuntainen. Tiivistelmä jättää pois sen, että 150 euron ansiotulovähennys poistettaisiin vain 18 vuotta täyttäneiltä, ja muuttaa siten ehdon."
+      "polarity": "aligned",
+      "polarityNote": "Väite kuvaa hallituksen esityksen mukaista perusosan leikkausta, jonka hyväksyminen on virallinen Jaa-vaihtoehto. Leikkausprosentit, kohderyhmät, ansiotulovähennyksen ja etuoikeuden poisto sekä voimaantulo löytyvät lähdetekstistä ilman lisättyä sisältöä."
     },
     {
       "aanestysId": 55969,
@@ -376,15 +376,15 @@
     },
     {
       "aanestysId": 56199,
-      "claim": "Eduskunta antaa valtioneuvostolle luottamuslauseen.",
-      "summary": "Talousarvion käsittelyn jälkeen eduskunta päättää epäluottamuslause-ehdotuksista. Joona Räsänen on Tuula Haataisen kannattamana ehdottanut, että eduskunta katsoo hallituksen epäonnistuneen eikä nauttivan eduskunnan luottamusta. Jaa tarkoittaa luottamuslausetta valtioneuvostolle eli tämän ehdotuksen hylkäämistä.",
+      "claim": "Valtioneuvostolle annetaan luottamuslause vuoden 2026 talousarviosta päätettäessä, ei tukea Räsäsen epäluottamukselle.",
+      "summary": "Äänestys koskee luottamuslausetta valtioneuvostolle vuoden 2026 valtion talousarviosta päätettäessä. Jaa merkitsee luottamuslausetta valtioneuvostolle; Ei merkitsee Joona Räsäsen, Tuula Haataisen kannattamana, tekemän epäluottamuslause-ehdotuksen hyväksymistä. Räsäsen ehdotuksen mukaan hallitus on epäonnistunut kaikissa talouspolitiikan tavoitteissaan eikä nauti eduskunnan luottamusta.",
       "aiGenerated": true,
       "reviewed": false,
       "model": "grok-4.7",
       "generatedOn": "2026-12-02",
       "sourceHash": "15fbf80333c57165edb4e3f7e45bcba53cf26f60f7fffeff97a1cf05a39fbeb6",
       "polarity": "aligned",
-      "polarityNote": "Jaa tarkoittaa virallisesti luottamuslausetta valtioneuvostolle ja Räsäsen epäluottamusehdotuksen hylkäämistä. Väite ja tiivistelmä vastaavat tätä sekä lähdetekstin kuvausta Räsäsen ja Haataisen ehdotuksesta lisäämättä siihen poikkeavaa sisältöä."
+      "polarityNote": "Väite vastaa virallista Jaa-vaihtoehtoa: luottamuslause valtioneuvostolle ja Räsäsen epäluottamusehdotuksen hylkääminen. Väitteen ja tiivistelmän asiasisältö löytyy lähdetekstistä sekä äänestyskysymyksestä ja virallisista kuvauksista."
     },
     {
       "aanestysId": 56740,
