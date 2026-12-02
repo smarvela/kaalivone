@@ -139,7 +139,7 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
       </div>
 
       <article key={vote.aanestysId} className="rounded-3xl border border-line bg-card p-5 shadow-card sm:p-8">
-        <h1 className="font-serif text-3xl leading-tight text-ink sm:text-4xl">{copy.claim}</h1>
+        <h1 lang="fi" className="hyphens-auto break-words font-serif text-3xl leading-tight text-ink [overflow-wrap:anywhere] sm:text-4xl">{copy.claim}</h1>
         {copy.fromAi && (
           <p className="mt-4 text-sm text-muted">
             {t.vote.aiLabel}.{" "}
@@ -149,7 +149,7 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
           </p>
         )}
 
-        <div className="mt-8 grid w-full grid-cols-2 gap-2 sm:max-w-sm" role="group" aria-label={`${t.vote.important} ja ${t.vote.decisive}`}>
+        <div className="mx-auto mt-8 grid w-full max-w-sm grid-cols-2 gap-2" role="group" aria-label={`${t.vote.important} ja ${t.vote.decisive}`}>
           <Flag label={t.vote.important} pressed={important} onClick={() => toggle("important")} />
           <Flag label={t.vote.decisive} pressed={decisive} onClick={() => toggle("decisive")} />
         </div>
@@ -221,8 +221,13 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
         >
           {t.vote.back}
         </button>
-        <button type="button" className="min-h-12 rounded-full bg-ink px-5 font-medium text-paper" onClick={() => router.push("/tulokset")}>
-          {t.vote.results}
+        <button
+          type="button"
+          className="min-h-12 rounded-full px-4 text-ink underline-offset-4 hover:underline disabled:text-muted"
+          onClick={() => go(1)}
+          disabled={index === total - 1}
+        >
+          {t.vote.next}
         </button>
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -233,8 +238,11 @@ export function VoteFlow({ votes }: { votes: VoteRecord[] }) {
             setIndex(0);
           }}
         />
-        <p className="text-sm text-muted">{t.vote.keys}</p>
+        <button type="button" className="min-h-12 rounded-full bg-ink px-5 font-medium text-paper" onClick={() => router.push("/tulokset")}>
+          {t.vote.results}
+        </button>
       </div>
+      <p className="mt-4 text-sm text-muted">{t.vote.keys}</p>
     </div>
   );
 }
@@ -277,10 +285,17 @@ function Flag({
       aria-pressed={pressed}
       aria-label={label}
       onClick={onClick}
-      className={`flex min-h-11 items-center justify-center rounded-xl border px-3 text-sm font-medium ${
-        pressed ? "border-pine bg-pine-soft text-ink" : "border-line bg-card text-ink hover:border-pine"
+      className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-3.5 text-sm ${
+        pressed
+          ? "border border-solid border-pine bg-pine-soft font-medium text-pine"
+          : "border border-dashed border-line bg-transparent text-muted hover:border-pine hover:text-ink"
       }`}
     >
+      {pressed ? (
+        <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M3.5 8.5 6.5 11.5 12.5 4.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ) : null}
       {label}
     </button>
   );
