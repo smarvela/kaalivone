@@ -12,8 +12,9 @@ export default function MethodPage() {
           <h2 className="font-serif text-2xl">Mitä verrataan</h2>
           <p className="mt-2">
             Käyttäjä vastaa, miten olisi itse äänestänyt valituissa täysistunnon äänestyksissä: Jaa, Ei tai Ohita.
-            Vertailu tehdään vain istuviin kansanedustajiin. Edustajan ääni luetaan taulusta SaliDBAanestysEdustaja.
-            Sitä ei päätellä puheista eikä täydennetä mallilla.
+            Vertailu tehdään vain istuviin kansanedustajiin. Edustajan ääni luetaan taulusta SaliDBAanestysEdustaja — ja 23.10.2026 jälkeisissä äänestyksissä, joita ei
+            vielä ole kyseisessä taulussa, eduskuntadata.fi-palvelusta täysistunnon pöytäkirjaan (VaskiData)
+            täsmäytettynä. Ääntä ei päätellä puheista eikä täydennetä mallilla.
           </p>
         </section>
         <section>

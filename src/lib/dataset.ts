@@ -109,7 +109,13 @@ export async function getDataset(): Promise<Dataset> {
   if (!process.env.DATABASE_URL) return attachClaims(snapshot);
   try {
     const fromDb = await loadFromDatabase();
-    if (fromDb && fromDb.voteCount > 0) return attachClaims(fromDb);
+    if (
+      fromDb &&
+      fromDb.voteCount >= snapshot.voteCount &&
+      fromDb.generatedAt >= snapshot.generatedAt
+    ) {
+      return attachClaims(fromDb);
+    }
   } catch (error) {
     console.error("Database unavailable, using the snapshot.", error);
   }

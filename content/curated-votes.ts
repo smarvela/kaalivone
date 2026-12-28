@@ -18,7 +18,12 @@ export type CuratedVote = {
   expectTitleSv: string;
   verifiedPageUrl: string;
   reviewed: true;
-  reviewedOn: "2026-12-01";
+  reviewedOn: string;
+  secondarySource?: {
+    sessionYear: number;
+    sessionNumber: number;
+    voteNumber: number;
+  };
 };
 
 export const curatedVotes: readonly CuratedVote[] = [
@@ -565,5 +570,550 @@ export const curatedVotes: readonly CuratedVote[] = [
     verifiedPageUrl: "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%2069%2F2026%20vp?id=2%2F102%2F2026",
     reviewed: true,
     reviewedOn: "2026-12-01",
+  },
+  {
+    "slug": "a56229",
+    "aanestysId": 56229,
+    "sortOrder": 35,
+    "theme": "oikeudet",
+    "questionFi": "Olisitko hyväksynyt sähköisen tiedoksiannon ensisijaisuutta viranomaistoiminnassa koskevan lainsäädännön (HE 124/2025 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 124/2025 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle sähköisen tiedoksiannon ensisijaisuutta viranomaistoiminnassa koskevaksi lainsäädännöksi». Äänestyksen virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI». Esityksen mukaan viranomaisten viestit ja tiedoksiannot toimitetaan ensisijaisesti sähköisesti Suomi.fi-viesteihin, ja sähköisen asioinnin tili luodaan tunnistautuville täysi-ikäisille. Otsikossa vaihtoehdot on nimetty sanoin JAA ja EI. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen JAA». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen EI». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "keywordsFi": [
+      "sähköinen asiointi",
+      "tiedoksianto",
+      "viranomaiset",
+      "Suomi.fi"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%20124%2F2025%20vp?id=1%2F21%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "a56528",
+    "aanestysId": 56528,
+    "sortOrder": 36,
+    "theme": "koulutus",
+    "questionFi": "Olisitko hyväksynyt ensihoitaja-, kätilö- ja terveydenhoitajakoulutusten eriyttämisen ammattikorkeakouluissa (HE 197/2025 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 197/2025 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laeiksi ammattikorkeakoululain ja opintotukilain muuttamisesta». Äänestyksen virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI». Esityksen mukaan ensihoitaja-, kätilö- ja terveydenhoitajakoulutukset eriytyvät sairaanhoitajan tutkinnosta erillisiksi ammattikorkeakoulututkinnoiksi. Otsikossa vaihtoehdot on nimetty sanoin JAA ja EI. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen JAA». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen EI». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "keywordsFi": [
+      "ammattikorkeakoulut",
+      "tutkinnot",
+      "ensihoitajat",
+      "kätilöt",
+      "terveydenhoitajat"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%20197%2F2025%20vp?id=1%2F52%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "a56542",
+    "aanestysId": 56542,
+    "sortOrder": 37,
+    "theme": "tyo",
+    "questionFi": "Olisitko hyväksynyt työsopimuslain muutoksen määräaikaisista työsopimuksista ilman perusteltua syytä (HE 199/2025 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 199/2025 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laiksi työsopimuslain muuttamisesta ja siihen liittyviksi laeiksi». Äänestyksen virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI». Esityksen mukaan ensimmäisen määräaikaisen työsopimuksen voi tehdä työnantajan aloitteesta enintään vuodeksi ilman perusteltua syytä, ja samalla muutetaan takaisinottovelvollisuutta ja lomautusilmoitusaikaa. Otsikossa vaihtoehdot on nimetty sanoin JAA ja EI. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen JAA». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen EI». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "keywordsFi": [
+      "työsopimuslaki",
+      "määräaikainen työsopimus",
+      "työsuhde",
+      "työmarkkinat"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%20199%2F2025%20vp?id=9%2F52%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "a56642",
+    "aanestysId": 56642,
+    "sortOrder": 38,
+    "theme": "talous",
+    "questionFi": "Olisitko hyväksynyt hankintalain muuttamisen ja siihen liittyvät lait (HE 2/2026 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 2/2026 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laiksi julkisista hankinnoista ja käyttöoikeussopimuksista annetun lain muuttamisesta ja siihen liittyviksi laeiksi». Äänestyksen virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI». Esityksessä muutetaan julkisten hankintojen sääntelyä, kuten sidosyksikköhankintoja ja kilpailuttamisvelvoitteita. Otsikossa vaihtoehdot on nimetty sanoin JAA ja EI. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen JAA». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen EI». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "keywordsFi": [
+      "julkiset hankinnat",
+      "hankintalaki",
+      "sidosyksiköt",
+      "kilpailuttaminen"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%202%2F2026%20vp?id=4%2F63%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "a56672",
+    "aanestysId": 56672,
+    "sortOrder": 39,
+    "theme": "oikeudet",
+    "questionFi": "Olisitko hyväksynyt eläinten hyvinvoinnista annetun lain muutoksen (1. lakiehdotus, HE 32/2026 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 32/2026 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laeiksi eläinten hyvinvoinnista annetun lain ja eläinten lääkitsemisestä annetun lain 17 §:n muuttamisesta». Äänestyksen virallinen otsikko: «1. lakiehdotuksen hyväksyminen JAA, hylkääminen EI». Äänestys koskee esityksen 1. lakiehdotusta (eläinten hyvinvoinnista annetun lain muutos), jossa muun muassa kumotaan porsaiden kirurgisen kastraation kielto vuodelta 2035 ja täsmennetään eläinsuojeluvalvonnan korvauksia. Otsikossa vaihtoehdot on nimetty sanoin JAA ja EI. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «1. lakiehdotuksen hyväksyminen JAA». Virallinen otsikko: «1. lakiehdotuksen hyväksyminen JAA, hylkääminen EI».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen EI». Virallinen otsikko: «1. lakiehdotuksen hyväksyminen JAA, hylkääminen EI».",
+    "keywordsFi": [
+      "eläinten hyvinvointi",
+      "eläinsuojelu",
+      "maatalous",
+      "porsaat"
+    ],
+    "expectTitle": "1. lakiehdotuksen hyväksyminen JAA, hylkääminen EI",
+    "expectTitleSv": "Godkännande av lagförslag 1 JA, förkastande NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%2032%2F2026%20vp?id=19%2F63%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "a56738",
+    "aanestysId": 56738,
+    "sortOrder": 40,
+    "theme": "sote",
+    "questionFi": "Olisitko hyväksynyt ambulanssi- ja ensihoitokuljetusten vastuun ja sote-asiakasmaksujen uudistuksen (HE 66/2026 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 66/2026 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle ambulanssikuljetusten ja ensihoitopalveluun sisältyvien kuljetusten järjestämis- ja rahoitusvastuun uudistamista ja sosiaali- ja terveydenhuollon asiakasmaksumuutoksia koskevaksi lainsäädännöksi». Äänestyksen virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI». Esityksessä uudistetaan ambulanssi- ja ensihoitokuljetusten järjestämis- ja rahoitusvastuuta sekä sosiaali- ja terveydenhuollon asiakasmaksuja. Otsikossa vaihtoehdot on nimetty sanoin JAA ja EI. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen JAA». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen EI». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "keywordsFi": [
+      "ensihoito",
+      "ambulanssit",
+      "asiakasmaksut",
+      "hyvinvointialueet"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%2066%2F2026%20vp?id=17%2F69%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "a56744",
+    "aanestysId": 56744,
+    "sortOrder": 41,
+    "theme": "maahanmuutto",
+    "questionFi": "Olisitko hyväksynyt kotoutumisen edistämisestä annetun lain muuttamisen ja siihen liittyvät lait (HE 74/2026 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 74/2026 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laiksi kotoutumisen edistämisestä annetun lain muuttamisesta ja siihen liittyviksi laeiksi». Äänestyksen virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI». Esityksessä muutetaan kotoutumislakia ja siihen liittyviä koulutus- ja työvoimapalvelulakeja. Otsikossa vaihtoehdot on nimetty sanoin JAA ja EI. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen JAA». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen EI». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "keywordsFi": [
+      "kotoutuminen",
+      "maahanmuuttajat",
+      "työvoimapalvelut",
+      "koulutus"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%2074%2F2026%20vp?id=20%2F69%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "a56758",
+    "aanestysId": 56758,
+    "sortOrder": 42,
+    "theme": "oikeudet",
+    "questionFi": "Olisitko hyväksynyt viranomaisviestien välittämisen myös yksityisiin digipalveluihin (HE 58/2026 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 58/2026 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laiksi hallinnon yhteisistä sähköisen asioinnin tukipalveluista annetun lain muuttamisesta». Äänestyksen virallinen otsikko: «Lakiehdotuksen hyväksyminen JAA / hylkääminen EI». Esityksen tavoitteena on mahdollistaa viranomaisten sähköisten viestien välittäminen Digi- ja väestötietoviraston palvelusta myös yksityisiin digitaalisiin postipalveluihin. Otsikossa vaihtoehdot on nimetty sanoin JAA ja EI. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotuksen hyväksyminen JAA». Virallinen otsikko: «Lakiehdotuksen hyväksyminen JAA / hylkääminen EI».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen EI». Virallinen otsikko: «Lakiehdotuksen hyväksyminen JAA / hylkääminen EI».",
+    "keywordsFi": [
+      "sähköinen asiointi",
+      "digipalvelut",
+      "viranomaisviestit"
+    ],
+    "expectTitle": "Lakiehdotuksen hyväksyminen JAA / hylkääminen EI",
+    "expectTitleSv": "Lagförslaget godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%2058%2F2026%20vp?id=7%2F71%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "a56812",
+    "aanestysId": 56812,
+    "sortOrder": 43,
+    "theme": "paihteet",
+    "questionFi": "Olisitko hyväksynyt alkoholilain muutoksen alkoholin verkkokaupasta ja toimituksesta (HE 131/2025 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 131/2025 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laiksi alkoholilain muuttamisesta». Äänestyksen virallinen otsikko: «Lakiehdotuksen hyväksyminen JAA / hylkääminen EI». Esityksessä mahdollistetaan Alkoon ja vähittäismyyntiluvallisille toimijoille alkoholijuomien verkkokauppa ja toimitus sekä täsmennetään ulkomaisen etämyynnin sääntelyä. Otsikossa vaihtoehdot on nimetty sanoin JAA ja EI. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotuksen hyväksyminen JAA». Virallinen otsikko: «Lakiehdotuksen hyväksyminen JAA / hylkääminen EI».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen EI». Virallinen otsikko: «Lakiehdotuksen hyväksyminen JAA / hylkääminen EI».",
+    "keywordsFi": [
+      "alkoholilaki",
+      "verkkokauppa",
+      "etämyynti",
+      "Alko"
+    ],
+    "expectTitle": "Lakiehdotuksen hyväksyminen JAA / hylkääminen EI",
+    "expectTitleSv": "Lagförslaget godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%20131%2F2025%20vp?id=34%2F71%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "a56822",
+    "aanestysId": 56822,
+    "sortOrder": 44,
+    "theme": "sote",
+    "questionFi": "Olisitko hyväksynyt hyvinvointialueiden rahoituksesta annetun lain muuttamisen (HE 56/2026 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 56/2026 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laeiksi hyvinvointialueiden rahoituksesta annetun lain ja saariston kehityksen edistämisestä annetun lain muuttamisesta». Äänestyksen virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI». Esityksessä uudistetaan hyvinvointialueiden valtionrahoituksen laskentamallia. Otsikossa vaihtoehdot on nimetty sanoin JAA ja EI. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen JAA». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen EI». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "keywordsFi": [
+      "hyvinvointialueet",
+      "rahoitusmalli",
+      "valtionrahoitus",
+      "sote"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%2056%2F2026%20vp?id=39%2F71%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "a55939",
+    "aanestysId": 55939,
+    "sortOrder": 45,
+    "theme": "sote",
+    "questionFi": "Olisitko hyväksynyt apteekkitalouden uudistusta ja lääkesäästöjen toimeenpanoa koskevan lainsäädännön (HE 111/2025 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 111/2025 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle apteekkitalouden uudistusta ja lääkesäästöjen toimeenpanoa koskevaksi lainsäädännöksi». Äänestyksen virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI». Esityksessä muutetaan lääkelakia, apteekkiverolakia, sähköisestä lääkemääräyksestä annettua lakia ja sairausvakuutuslakia apteekkitalouden uudistamiseksi ja lääkesäästöjen toteuttamiseksi. Otsikossa vaihtoehdot on nimetty sanoin JAA ja EI. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen JAA». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen EI». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "keywordsFi": [
+      "apteekit",
+      "lääkkeet",
+      "apteekkivero",
+      "lääkesäästöt"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%20111%2F2025%20vp?id=48%2F130%2F2025",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "a55873",
+    "aanestysId": 55873,
+    "sortOrder": 46,
+    "theme": "sosiaaliturva",
+    "questionFi": "Olisitko hyväksynyt kuntouttavasta työtoiminnasta annetun lain muuttamisen (HE 109/2025 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 109/2025 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laiksi kuntouttavasta työtoiminnasta annetun lain muuttamisesta». Äänestyksen virallinen otsikko: «Lakiehdotuksen hyväksyminen JAA / hylkääminen EI». Esityksessä kevennetään aktivointisuunnitteluun ja kuntouttavaan työtoimintaan ohjaamiseen liittyviä hallinnollisia velvoitteita. Otsikossa vaihtoehdot on nimetty sanoin JAA ja EI. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotuksen hyväksyminen JAA». Virallinen otsikko: «Lakiehdotuksen hyväksyminen JAA / hylkääminen EI».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen EI». Virallinen otsikko: «Lakiehdotuksen hyväksyminen JAA / hylkääminen EI».",
+    "keywordsFi": [
+      "kuntouttava työtoiminta",
+      "aktivointisuunnitelma",
+      "työllisyys"
+    ],
+    "expectTitle": "Lakiehdotuksen hyväksyminen JAA / hylkääminen EI",
+    "expectTitleSv": "Lagförslaget godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%20109%2F2025%20vp?id=16%2F130%2F2025",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "a55772",
+    "aanestysId": 55772,
+    "sortOrder": 47,
+    "theme": "sote",
+    "questionFi": "Olisitko hyväksynyt vammaispalvelulain 2 §:n muuttamisen (HE 92/2025 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 92/2025 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laiksi vammaispalvelulain 2 §:n muuttamisesta». Äänestyksen virallinen otsikko: «Lakiehdotuksen hyväksyminen JAA / hylkääminen EI». Esityksessä lisätään vammaispalvelulakiin elämänvaihetta koskeva säännös lain soveltamisalan rajaamiseksi. Otsikossa vaihtoehdot on nimetty sanoin JAA ja EI. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotuksen hyväksyminen JAA». Virallinen otsikko: «Lakiehdotuksen hyväksyminen JAA / hylkääminen EI».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen EI». Virallinen otsikko: «Lakiehdotuksen hyväksyminen JAA / hylkääminen EI».",
+    "keywordsFi": [
+      "vammaispalvelut",
+      "sosiaalipalvelut",
+      "vammaiset"
+    ],
+    "expectTitle": "Lakiehdotuksen hyväksyminen JAA / hylkääminen EI",
+    "expectTitleSv": "Lagförslaget godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%2092%2F2025%20vp?id=1%2F128%2F2025",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "a53514",
+    "aanestysId": 53514,
+    "sortOrder": 48,
+    "theme": "sote",
+    "questionFi": "Olisitko hyväksynyt hyvinvointialueesta annetun lain muuttamisen talouden ohjauksesta (HE 78/2024 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 78/2024 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laeiksi hyvinvointialueesta annetun lain ja sosiaali- ja terveydenhuollon sekä pelastustoimen järjestämisestä Uudellamaalla annetun lain 2 ja 17 §:n muuttamisesta». Äänestyksen virallinen otsikko: «Hyväksyminen/hylkääminen». Otsikossa vinoviivan vasen puoli on Jaa-vaihtoehto ja oikea puoli Ei-vaihtoehto. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Hyväksyminen». Virallinen otsikko: «Hyväksyminen/hylkääminen».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen». Virallinen otsikko: «Hyväksyminen/hylkääminen».",
+    "keywordsFi": [
+      "hyvinvointialueet",
+      "talouden ohjaus",
+      "alijäämä",
+      "Uusimaa"
+    ],
+    "expectTitle": "Hyväksyminen/hylkääminen",
+    "expectTitleSv": "Godkänns/förkastas",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%2078%2F2024%20vp?id=4%2F137%2F2024",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "a55496",
+    "aanestysId": 55496,
+    "sortOrder": 49,
+    "theme": "sote",
+    "questionFi": "Olisitko hyväksynyt sairausvakuutuslain väliaikaisen muutoksen 65 vuotta täyttäneiden valinnanvapauskokeilusta (HE 36/2025 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 36/2025 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laeiksi sairausvakuutuslain ja toimeentulotuesta annetun lain 7 b §:n väliaikaisesta muuttamisesta». Äänestyksen virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI». Esityksessä säädetään väliaikaisesta 65 vuotta täyttäneiden valinnanvapauskokeilusta yksityisen yleislääkärin vastaanottokäynneissä. Otsikossa vaihtoehdot on nimetty sanoin JAA ja EI. Tarkistettu 28.12.2026 avoimen datan SaliDBAanestys-riviä vasten.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen JAA». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen EI». Virallinen otsikko: «Lakiehdotusten hyväksyminen JAA / hylkääminen EI».",
+    "keywordsFi": [
+      "sairausvakuutus",
+      "valinnanvapaus",
+      "yleislääkärit",
+      "ikäihmiset"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%2036%2F2025%20vp?id=9%2F69%2F2025",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "slug": "p2026-108-3",
+    "aanestysId": 26108003,
+    "sortOrder": 50,
+    "theme": "talous",
+    "questionFi": "Olisitko hyväksynyt yhteisöverokannan alentamisen 20 prosentista 18 prosenttiin (HE 151/2026 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 151/2026 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laeiksi tuloverolain 119 ja 124 §:n sekä rajoitetusti verovelvollisen tulon verottamisesta annetun lain 7 ja 15 §:n muuttamisesta». Pöytäkirjan (PTK 108/2026 vp, äänestys 3) virallinen otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.». Esityksessä alennetaan yhteisöverokanta 20 prosentista 18 prosenttiin. Edustajakohtaiset äänet on tarkistettu 28.12.2026 eduskuntadata.fi-palvelusta ja täsmäytetty täysistunnon pöytäkirjaan.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen ”jaa”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen ”ei”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "keywordsFi": [
+      "yhteisövero",
+      "tuloverolaki",
+      "yritysverotus",
+      "verotus"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%20151%2F2026%20vp?id=3%2F108%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28",
+    "secondarySource": {
+      "sessionYear": 2026,
+      "sessionNumber": 108,
+      "voteNumber": 3
+    }
+  },
+  {
+    "slug": "p2026-110-8",
+    "aanestysId": 26110008,
+    "sortOrder": 51,
+    "theme": "tyo",
+    "questionFi": "Olisitko hyväksynyt palkka-avoimuusdirektiivin täytäntöönpanon tasa-arvolaissa (HE 129/2026 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 129/2026 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laiksi naisten ja miesten välisestä tasa-arvosta annetun lain muuttamisesta ja siihen liittyviksi laeiksi». Pöytäkirjan (PTK 110/2026 vp, äänestys 8) virallinen otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.». Esityksessä pannaan täytäntöön EU:n palkka-avoimuusdirektiivi tasa-arvolaissa ja siihen liittyvissä laeissa. Edustajakohtaiset äänet on tarkistettu 28.12.2026 eduskuntadata.fi-palvelusta ja täsmäytetty täysistunnon pöytäkirjaan.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen ”jaa”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen ”ei”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "keywordsFi": [
+      "palkka-avoimuus",
+      "tasa-arvolaki",
+      "työelämä",
+      "palkkaus"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%20129%2F2026%20vp?id=8%2F110%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28",
+    "secondarySource": {
+      "sessionYear": 2026,
+      "sessionNumber": 110,
+      "voteNumber": 8
+    }
+  },
+  {
+    "slug": "p2026-114-5",
+    "aanestysId": 26114005,
+    "sortOrder": 52,
+    "theme": "asuminen",
+    "questionFi": "Olisitko hyväksynyt rakentamislain muutoksen rakennusten energiatehokkuudesta (HE 83/2026 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 83/2026 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laiksi rakentamislain muuttamisesta». Pöytäkirjan (PTK 114/2026 vp, äänestys 5) virallinen otsikko: «Lakiehdotuksen hyväksyminen ”jaa”, hylkääminen ”ei”.». Esityksessä lisätään rakentamislakiin uudelleenlaaditun rakennusten energiatehokkuusdirektiivin mukaiset vaatimukset. Edustajakohtaiset äänet on tarkistettu 28.12.2026 eduskuntadata.fi-palvelusta ja täsmäytetty täysistunnon pöytäkirjaan.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotuksen hyväksyminen ”jaa”». Pöytäkirjan otsikko: «Lakiehdotuksen hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen ”ei”». Pöytäkirjan otsikko: «Lakiehdotuksen hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "keywordsFi": [
+      "rakentamislaki",
+      "energiatehokkuus",
+      "rakentaminen",
+      "päästöttömät rakennukset"
+    ],
+    "expectTitle": "Lakiehdotuksen hyväksyminen ”jaa”, hylkääminen ”ei”.",
+    "expectTitleSv": "Lagförslaget godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%2083%2F2026%20vp?id=5%2F114%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28",
+    "secondarySource": {
+      "sessionYear": 2026,
+      "sessionNumber": 114,
+      "voteNumber": 5
+    }
+  },
+  {
+    "slug": "p2026-122-11",
+    "aanestysId": 26122011,
+    "sortOrder": 53,
+    "theme": "sote",
+    "questionFi": "Olisitko hyväksynyt 65 vuotta täyttäneiden valinnanvapauskokeilun laajentamisen (HE 186/2026 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 186/2026 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laeiksi sairausvakuutuslain väliaikaisesta muuttamisesta annetun lain ja toimeentulotuesta annetun lain 7 b §:n väliaikaisesta muuttamisesta annetun lain voimaantulosäännöksen muuttamisesta». Pöytäkirjan (PTK 122/2026 vp, äänestys 11) virallinen otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.». Esityksessä muutetaan ja laajennetaan 65 vuotta täyttäneiden valinnanvapauskokeilua sairausvakuutuslaissa. Edustajakohtaiset äänet on tarkistettu 28.12.2026 eduskuntadata.fi-palvelusta ja täsmäytetty täysistunnon pöytäkirjaan.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen ”jaa”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen ”ei”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "keywordsFi": [
+      "sairausvakuutus",
+      "valinnanvapauskokeilu",
+      "fysioterapia",
+      "ikäihmiset"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%20186%2F2026%20vp?id=11%2F122%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28",
+    "secondarySource": {
+      "sessionYear": 2026,
+      "sessionNumber": 122,
+      "voteNumber": 11
+    }
+  },
+  {
+    "slug": "p2026-128-17",
+    "aanestysId": 26128017,
+    "sortOrder": 54,
+    "theme": "sote",
+    "questionFi": "Olisitko hyväksynyt uudet terveydenhuollon asiakasmaksut (HE 185/2026 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 185/2026 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laeiksi sosiaali- ja terveydenhuollon asiakasmaksuista annetun lain ja kuolemansyyn selvittämisestä annetun lain 12 a §:n muuttamisesta». Pöytäkirjan (PTK 128/2026 vp, äänestys 17) virallinen otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.». Esityksessä säädetään eräistä uusista terveydenhuollon asiakasmaksuista sosiaali- ja terveydenhuollon asiakasmaksulaissa. Edustajakohtaiset äänet on tarkistettu 28.12.2026 eduskuntadata.fi-palvelusta ja täsmäytetty täysistunnon pöytäkirjaan.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen ”jaa”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen ”ei”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "keywordsFi": [
+      "asiakasmaksut",
+      "terveydenhuolto",
+      "sote"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%20185%2F2026%20vp?id=17%2F128%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28",
+    "secondarySource": {
+      "sessionYear": 2026,
+      "sessionNumber": 128,
+      "voteNumber": 17
+    }
+  },
+  {
+    "slug": "p2026-128-27",
+    "aanestysId": 26128027,
+    "sortOrder": 55,
+    "theme": "sote",
+    "questionFi": "Olisitko hyväksynyt teknologisten ratkaisujen käytön laajentamisen sosiaali- ja vanhuspalveluissa (HE 113/2025 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 113/2025 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laeiksi sosiaalihuoltolain, ikääntyneen väestön toimintakyvyn tukemisesta sekä iäkkäiden sosiaali- ja terveyspalveluista annetun lain ja sosiaali- ja terveydenhuollon asiakasmaksuista annetun lain muuttamisesta». Pöytäkirjan (PTK 128/2026 vp, äänestys 27) virallinen otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.». Esityksessä säädetään teknologisten ratkaisujen hyödyntämisestä sosiaalihuollossa ja iäkkäiden palveluissa. Edustajakohtaiset äänet on tarkistettu 28.12.2026 eduskuntadata.fi-palvelusta ja täsmäytetty täysistunnon pöytäkirjaan.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen ”jaa”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen ”ei”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "keywordsFi": [
+      "vanhuspalvelut",
+      "sosiaalihuolto",
+      "teknologia",
+      "kotihoito"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%20113%2F2025%20vp?id=27%2F128%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28",
+    "secondarySource": {
+      "sessionYear": 2026,
+      "sessionNumber": 128,
+      "voteNumber": 27
+    }
+  },
+  {
+    "slug": "p2026-128-44",
+    "aanestysId": 26128044,
+    "sortOrder": 56,
+    "theme": "asuminen",
+    "questionFi": "Olisitko hyväksynyt uuden alueidenkäyttölain ja siihen liittyvät lait (HE 70/2026 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 70/2026 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle uudeksi alueidenkäyttölaiksi ja laeiksi eräiden siihen liittyvien lakien muuttamisesta». Pöytäkirjan (PTK 128/2026 vp, äänestys 44) virallinen otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.». Esityksessä säädetään uusi alueidenkäyttölaki, joka korvaa voimassa olevan lain kaavoitusta ja muuta alueidenkäyttöä koskevat luvut. Edustajakohtaiset äänet on tarkistettu 28.12.2026 eduskuntadata.fi-palvelusta ja täsmäytetty täysistunnon pöytäkirjaan.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen ”jaa”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen ”ei”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "keywordsFi": [
+      "alueidenkäyttölaki",
+      "kaavoitus",
+      "maankäyttö",
+      "rakentaminen"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%2070%2F2026%20vp?id=44%2F128%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28",
+    "secondarySource": {
+      "sessionYear": 2026,
+      "sessionNumber": 128,
+      "voteNumber": 44
+    }
+  },
+  {
+    "slug": "p2026-133-7",
+    "aanestysId": 26133007,
+    "sortOrder": 57,
+    "theme": "sosiaaliturva",
+    "questionFi": "Olisitko hyväksynyt sosiaalihuoltolain muutoksen ja kuntouttavaa työtoimintaa koskevan lain kumoamisen (HE 180/2026 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 180/2026 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle laiksi sosiaalihuoltolain muuttamisesta ja siihen liittyviksi laeiksi». Pöytäkirjan (PTK 133/2026 vp, äänestys 7) virallinen otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.». Esityksessä uudistetaan sosiaalihuoltolakia ja siihen liittyviä työ- ja sosiaalipalvelusäännöksiä. Edustajakohtaiset äänet on tarkistettu 28.12.2026 eduskuntadata.fi-palvelusta ja täsmäytetty täysistunnon pöytäkirjaan.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen ”jaa”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen ”ei”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "keywordsFi": [
+      "sosiaalihuoltolaki",
+      "kuntouttava työtoiminta",
+      "sosiaalipalvelut"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%20180%2F2026%20vp?id=7%2F133%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28",
+    "secondarySource": {
+      "sessionYear": 2026,
+      "sessionNumber": 133,
+      "voteNumber": 7
+    }
+  },
+  {
+    "slug": "p2026-133-19",
+    "aanestysId": 26133019,
+    "sortOrder": 58,
+    "theme": "sote",
+    "questionFi": "Olisitko hyväksynyt uuden lastensuojelulain ja siihen liittyvät lait (HE 182/2026 vp)?",
+    "backgroundFi": "Toinen käsittely. Asia HE 182/2026 vp. Virallinen nimike: «Hallituksen esitys eduskunnalle lastensuojelulaiksi ja siihen liittyviksi laeiksi». Pöytäkirjan (PTK 133/2026 vp, äänestys 19) virallinen otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.». Esityksessä säädetään uusi lastensuojelulaki ja kumotaan nykyinen lastensuojelulaki. Edustajakohtaiset äänet on tarkistettu 28.12.2026 eduskuntadata.fi-palvelusta ja täsmäytetty täysistunnon pöytäkirjaan.",
+    "jaaMeansFi": "Jaa merkitsi vaihtoehtoa «Lakiehdotusten hyväksyminen ”jaa”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "eiMeansFi": "Ei merkitsi vaihtoehtoa «hylkääminen ”ei”». Pöytäkirjan otsikko: «Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.».",
+    "keywordsFi": [
+      "lastensuojelu",
+      "lastensuojelulaki",
+      "lapsiperheet",
+      "sote"
+    ],
+    "expectTitle": "Lakiehdotusten hyväksyminen ”jaa”, hylkääminen ”ei”.",
+    "expectTitleSv": "Lagförslagen godkänns JA / förkastas NEJ",
+    "verifiedPageUrl": "https://www.eduskunta.fi/asiat-ja-aanestykset/asian-aanestykset/HE%20182%2F2026%20vp?id=19%2F133%2F2026",
+    "reviewed": true,
+    "reviewedOn": "2026-12-28",
+    "secondarySource": {
+      "sessionYear": 2026,
+      "sessionNumber": 133,
+      "voteNumber": 19
+    }
   }
 ];

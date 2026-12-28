@@ -70,8 +70,19 @@ async function sourceFor(card: CuratedVote): Promise<BillSource> {
 }
 
 async function main(): Promise<void> {
+  const onlyMissing = process.argv.includes("--only-missing");
+  let previous: BillSourceFile = { items: [] };
+  try {
+    previous = JSON.parse(readFileSync(OUT_PATH, "utf8")) as BillSourceFile;
+  } catch {
+    previous = { items: [] };
+  }
+  const existingById = new Map(previous.items.map((item) => [item.aanestysId, item]));
   const failures: string[] = [];
   const results = await mapPool(curatedVotes, 3, async (card) => {
+    if (onlyMissing && existingById.has(card.aanestysId)) {
+      return existingById.get(card.aanestysId) ?? null;
+    }
     try {
       return await sourceFor(card);
     } catch (error) {
@@ -79,12 +90,6 @@ async function main(): Promise<void> {
       return null;
     }
   });
-  let previous: BillSourceFile = { items: [] };
-  try {
-    previous = JSON.parse(readFileSync(OUT_PATH, "utf8")) as BillSourceFile;
-  } catch {
-    previous = { items: [] };
-  }
   // A failed fetch keeps the cached text rather than dropping the vote.
   const items = curatedVotes.flatMap((card, index) => {
     const fresh = results[index];

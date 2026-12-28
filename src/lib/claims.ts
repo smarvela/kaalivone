@@ -198,10 +198,11 @@ function norm(value: string): string {
 }
 
 export function titleSides(title: string): { jaa: string; ei: string } {
-  const parts = title.split("/");
+  const sep = title.includes("/") ? "/" : ",";
+  const parts = title.split(sep);
   return {
     jaa: parts[0]?.trim() ?? "",
-    ei: parts.slice(1).join("/").trim(),
+    ei: parts.slice(1).join(sep).trim(),
   };
 }
 
