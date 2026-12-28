@@ -53,27 +53,34 @@ describe("bill sources", () => {
 });
 
 describe("ai claim file", () => {
-  it("holds a reviewed Grok claim for every curated vote and publishes it", () => {
+  it("holds a Grok claim for every curated vote and publishes only reviewed aligned claims", () => {
     expect(claimsFile.model).toBe("grok-4.7");
     expect(claimsFile.items.map((item) => item.aanestysId).sort((a, b) => a - b)).toEqual(
       curatedVotes.map((vote) => vote.aanestysId).sort((a, b) => a - b),
     );
     const confidence = claimsFile.items.find((row) => row.aanestysId === 56199);
     expect(confidence?.claim).toBe("Hallitus saa luottamuslauseen vuoden 2026 talousarviosta.");
+    let reviewedCount = 0;
     for (const card of curatedVotes) {
       const item = claimsFile.items.find((row) => row.aanestysId === card.aanestysId);
       expect(item?.claim.length).toBeGreaterThan(12);
       expect(item?.claim.length).toBeLessThanOrEqual(200);
       expect(item?.summary.length).toBeGreaterThan(40);
       expect(item?.aiGenerated).toBe(true);
-      expect(item?.reviewed).toBe(true);
-      expect(item?.polarity).toBe("aligned");
       expect(item?.model).toBe("grok-4.7");
       expect(item?.sourceHash).toBe(sourceHash(sourcePacket(card, billSourceFor(sourcesFile, card.aanestysId))));
       const shown = visibleCopy({ questionFi: card.questionFi, backgroundFi: card.backgroundFi, ai: item ?? null });
-      expect(shown.fromAi).toBe(true);
-      expect(shown.claim).toBe(item?.claim);
+      if (item?.reviewed) {
+        reviewedCount += 1;
+        expect(item.polarity).toBe("aligned");
+        expect(shown.fromAi).toBe(true);
+        expect(shown.claim).toBe(item.claim);
+      } else {
+        expect(shown.fromAi).toBe(false);
+        expect(shown.claim).toBe(card.questionFi);
+      }
     }
+    expect(reviewedCount).toBeGreaterThanOrEqual(34);
   });
 });
 

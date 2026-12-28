@@ -40,7 +40,18 @@ export default async function SourcesPage() {
           <li>SaliDBAanestysEdustaja — edustajan ääni ja henkilönumero</li>
           <li>SeatingOfParliament — istuvat kansanedustajat</li>
           <li>MemberOfParliament — ryhmän nimi, vaalipiiri ja kutsumanimi</li>
+          <li>VaskiData — hallituksen esitysten tiivistelmät ja täysistuntojen pöytäkirjat (PTK)</li>
         </ul>
+        <p className="mt-3 text-sm leading-relaxed text-muted">
+          Avoimen datan äänestystaulut päättyvät toistaiseksi 23.10.2026. Sitä uudemmissa syksyn 2026 äänestyksissä
+          äänestystulokset ja otsikot tarkistetaan Eduskunnan täysistuntopöytäkirjoista (VaskiData) ja
+          edustajakohtaiset äänet haetaan{" "}
+          <a className="underline underline-offset-4" href="https://eduskuntadata.fi">
+            eduskuntadata.fi
+          </a>
+          -palvelusta siten, että kaikki 199 riviä ja Jaa/Ei/Tyhjä/Poissa-summat täsmäävät pöytäkirjaan. Aineistohaku
+          siirtyy automaattisesti SaliDBAanestys-tauluun heti, kun avoin data täydentyy.
+        </p>
         <p className="mt-2 text-sm">
           <a className="underline underline-offset-4" href={data.sourcePortal}>
             avoindata.eduskunta.fi
@@ -82,8 +93,13 @@ export default async function SourcesPage() {
                   Asia
                 </a>
                 <a className="underline underline-offset-4" href={vote.apiUrl}>
-                  Avoin data
+                  {vote.ballotsApiUrl.includes("eduskuntadata.fi") ? "Pöytäkirja (VaskiData)" : "Avoin data"}
                 </a>
+                {vote.ballotsApiUrl.includes("eduskuntadata.fi") && (
+                  <a className="underline underline-offset-4" href={vote.ballotsApiUrl}>
+                    eduskuntadata.fi
+                  </a>
+                )}
               </p>
             </li>
           ))}

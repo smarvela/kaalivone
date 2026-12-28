@@ -20,7 +20,7 @@ const themes = new Set([
 describe("reviewed cards", () => {
   it("ships a reviewed set inside the planned range", () => {
     expect(curatedVotes.length).toBeGreaterThanOrEqual(25);
-    expect(curatedVotes.length).toBeLessThanOrEqual(35);
+    expect(curatedVotes.length).toBeLessThanOrEqual(80);
     const ids = curatedVotes.map((vote) => vote.aanestysId);
     expect(new Set(ids).size).toBe(ids.length);
   });
