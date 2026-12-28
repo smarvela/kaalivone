@@ -2,7 +2,7 @@
 
 Kortin pääväite on tähän asti vaatinut, että vastaaja tuntee lakiesityksen tai avaa linkin. Tavoite on yksi selkeä suomenkielinen väite, johon Jaa tai Ei riittää, sekä 2–3 virkkeen selitys lisätiedoissa. Väitteen Jaa on sama valinta kuin eduskuntaäänestyksen Jaa. Tämä on pisteytyksen edellytys.
 
-Sivusto ei kutsu mallia sivupyynnön aikana. `content/ai-claims.json` sisältää jokaiselle 34 äänestykselle Grok-luonnoksen (`aiGenerated: true`, `reviewed: false`). Väite ei toista virallista nimikettä, vaan kertoo yhdellä lyhyellä virkkeellä, mitä muuttuu (esimerkiksi «Työttömyysetuuden lapsikorotukset poistetaan.»). Kunnes ihminen merkitsee rivin tarkistetuksi, kortti näyttää nykyisen ihmisen kirjoittaman kysymyksen.
+Sivusto ei kutsu mallia sivupyynnön aikana. `content/ai-claims.json` sisältää jokaiselle 34 äänestykselle julkaistun Grok-väitteen (`aiGenerated: true`, `reviewed: true`, `polarity: aligned`). Väite ei toista virallista nimikettä, vaan kertoo yhdellä lyhyellä virkkeellä, mitä muuttuu (esimerkiksi «Maapohjan kiinteistöveroprosentin alaraja nousee 0,93:sta 1,30:aan.»). Kortti näyttää julkaistun väitteen ja merkinnän «Tekoälyn tiivistämä». Uusi generointi jättää `reviewed` arvoon `false`, kunnes ihminen julkaisee rivin uudelleen.
 
 ## Tietovirta
 
@@ -29,7 +29,7 @@ Napaisuuden tarkistus on erillinen kutsu. `aligned` on true vain, jos Jaa väitt
 
 ## Julkaisu
 
-Ihminen lukee rivin, virallisen otsikon ja eduskunta.fi-sivun. Jos Jaa-suunta on oikein, hän asettaa `reviewed: true`. Vasta sitten `visibleCopy` näyttää väitteen ja merkinnän «Tekoälyn tiivistämä» sekä linkin viralliseen äänestykseen. `polarity: mismatch` tai tyhjä claim jää ihmisen kysymyksen taakse. Jos lähdepaketin hash muuttuu, julkaisu palautuu `reviewed: false`.
+Ihminen lukee rivin, virallisen otsikon ja eduskunta.fi-sivun. Jos Jaa-suunta on oikein, hän asettaa `reviewed: true`. Vasta sitten `visibleCopy` näyttää väitteen ja merkinnän «Tekoälyn tiivistämä» sekä linkin viralliseen äänestykseen. Nykyisessä tiedostossa kaikki 34 riviä on julkaistu. `polarity: mismatch` tai tyhjä claim jää ihmisen kysymyksen taakse. Jos lähdepaketin hash muuttuu, julkaisu palautuu `reviewed: false`.
 
 ## Kustannus
 
